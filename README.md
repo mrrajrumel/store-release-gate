@@ -161,7 +161,7 @@ flowchart LR
     F --> C
 ```
 
-Re-running `init` on an existing database preserves your releases and recorded evidence while refreshing the `release_gate_summary` view.
+`list` and `release status` are strictly read-only and compute the gate directly from your tables—existing databases work accurately with **no changes** and no need to re-run `init`. Re-running `init` preserves your releases and recorded evidence while refreshing the stored `release_gate_summary` view for direct SQL queries.
 
 ---
 

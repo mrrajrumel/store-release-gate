@@ -16,12 +16,15 @@ SCHEMA_PATH = ROOT / "schema" / "release_checklist.sql"
 DEFAULT_DB = os.environ.get("STORE_RELEASE_GATE_DB", "release-gate.sqlite3")
 
 
-def connect_database(path: str) -> sqlite3.Connection:
+def connect_database(path: str, *, read_only: bool = False) -> sqlite3.Connection:
     if path != ":memory:" and not Path(path).is_file():
         raise FileNotFoundError(
             f"Database not found: {path}. Run `python scripts/query_checklist.py init` first."
         )
-    connection = sqlite3.connect(path)
+    if read_only and path != ":memory:":
+        connection = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
+    else:
+        connection = sqlite3.connect(path)
     try:
         connection.row_factory = sqlite3.Row
         connection.execute("PRAGMA foreign_keys = ON")
@@ -125,8 +128,31 @@ def set_check(
 
 
 def show_release_status(connection: sqlite3.Connection, release_id: int) -> None:
+    # Query base tables directly so older databases with a stale or missing
+    # release_gate_summary view are evaluated accurately without modifying them.
     summary = connection.execute(
-        "SELECT * FROM release_gate_summary WHERE release_id = ?", (release_id,)
+        """
+        SELECT
+            r.id AS release_id,
+            r.platform,
+            r.app_id,
+            r.version,
+            r.channel,
+            r.created_at,
+            COUNT(cr.checklist_item_id) AS total_checks,
+            SUM(CASE WHEN ci.severity = 'blocker'
+                AND cr.status NOT IN ('passed', 'not_applicable')
+                THEN 1 ELSE 0 END) AS blockers_remaining,
+            SUM(CASE WHEN ci.severity = 'advisory'
+                AND cr.status NOT IN ('passed', 'not_applicable')
+                THEN 1 ELSE 0 END) AS advisories_open
+        FROM releases AS r
+        JOIN check_results AS cr ON cr.release_id = r.id
+        JOIN checklist_items AS ci ON ci.id = cr.checklist_item_id
+        WHERE r.id = ?
+        GROUP BY r.id
+        """,
+        (release_id,),
     ).fetchone()
     if summary is None:
         raise ValueError(f"Release {release_id} was not found.")
@@ -199,7 +225,10 @@ def main() -> int:
         if args.command == "init":
             initialize_database(args.db)
             return 0
-        with closing(connect_database(args.db)) as connection:
+        read_only = args.command == "list" or (
+            args.command == "release" and args.release_command == "status"
+        )
+        with closing(connect_database(args.db, read_only=read_only)) as connection:
             if args.command == "list":
                 list_checks(connection, args.platform, args.category)
             elif args.command == "release" and args.release_command == "create":

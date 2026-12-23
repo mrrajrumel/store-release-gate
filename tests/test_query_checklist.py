@@ -62,7 +62,7 @@ class QueryChecklistTests(unittest.TestCase):
             )
             self.assertEqual(counts, {"android": 15, "apple": 15})
 
-    def test_init_updates_legacy_release_gate_summary_view(self) -> None:
+    def test_legacy_database_checked_read_only_without_reinit(self) -> None:
         self.assertEqual(self.run_cli("init").returncode, 0)
         self.assertEqual(
             self.run_cli("release", "create", "android", "com.example.app", "1.0.0", "production").returncode,
@@ -108,19 +108,50 @@ class QueryChecklistTests(unittest.TestCase):
         )
         self.assertEqual(na_result.returncode, 0, na_result.stderr)
 
-        before = self.run_cli("release", "status", "1")
-        self.assertEqual(before.returncode, 0, before.stderr)
-        self.assertIn("BLOCKED:", before.stdout)
+        db_bytes_before = self.db_path.read_bytes()
 
-        # Re-running init should refresh the view so the gate reports READY.
+        # Without re-running init, list and release status must succeed and stay read-only.
+        listed = self.run_cli("list", "android", "--category", "Build")
+        self.assertEqual(listed.returncode, 0, listed.stderr)
+        before_init = self.run_cli("release", "status", "1")
+        self.assertEqual(before_init.returncode, 0, before_init.stderr)
+        self.assertIn("READY:", before_init.stdout)
+        self.assertIn("0 blocking unresolved", before_init.stdout)
+        self.assertNotIn("Blocking checks to resolve:", before_init.stdout)
+        self.assertEqual(self.db_path.read_bytes(), db_bytes_before)
+
+        # Stored view itself is still the legacy one until init is explicitly run.
+        with contextlib.closing(sqlite3.connect(self.db_path)) as conn:
+            legacy_remaining = conn.execute(
+                "SELECT blockers_remaining FROM release_gate_summary WHERE release_id = 1"
+            ).fetchone()[0]
+        self.assertEqual(legacy_remaining, 1)
+
+        # Re-running init also refreshes the stored view for direct SQL readers.
         reinit = self.run_cli("init")
         self.assertEqual(reinit.returncode, 0, reinit.stderr)
+        with contextlib.closing(sqlite3.connect(self.db_path)) as conn:
+            updated_remaining = conn.execute(
+                "SELECT blockers_remaining FROM release_gate_summary WHERE release_id = 1"
+            ).fetchone()[0]
+        self.assertEqual(updated_remaining, 0)
 
-        after = self.run_cli("release", "status", "1")
-        self.assertEqual(after.returncode, 0, after.stderr)
-        self.assertIn("READY:", after.stdout)
-        self.assertIn("0 blocking unresolved", after.stdout)
-        self.assertNotIn("Blocking checks to resolve:", after.stdout)
+    def test_release_status_works_when_view_is_missing(self) -> None:
+        self.assertEqual(self.run_cli("init").returncode, 0)
+        self.assertEqual(
+            self.run_cli("release", "create", "apple", "com.example.ios", "1.0.0", "app-store").returncode,
+            0,
+        )
+        with contextlib.closing(sqlite3.connect(self.db_path)) as conn:
+            conn.execute("DROP VIEW release_gate_summary")
+            conn.commit()
+        db_bytes_before = self.db_path.read_bytes()
+
+        status = self.run_cli("release", "status", "1")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertIn("BLOCKED:", status.stdout)
+        self.assertIn("13 blocking unresolved", status.stdout)
+        self.assertEqual(self.db_path.read_bytes(), db_bytes_before)
 
     def test_not_applicable_blockers_not_listed_as_unresolved(self) -> None:
         self.assertEqual(self.run_cli("init").returncode, 0)
