@@ -1,0 +1,16 @@
+{
+  "name": "store-release-gate-usage",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Cloudflare Worker that receives optional Store Release Gate usage events.",
+  "author": "Rumel Ahmed (https://github.com/mrrajrumel)",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "check": "npx wrangler@4 deploy --dry-run",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy --env-file ../.env"
+  }
+}

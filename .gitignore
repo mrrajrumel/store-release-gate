@@ -15,3 +15,16 @@ venv/
 # OS files
 .DS_Store
 Thumbs.db
+
+
+# Secrets and local configuration (.env.example is the tracked template)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Local usage log, Node.js and Wrangler output
+usage-log.jsonl
+node_modules/
+.wrangler/

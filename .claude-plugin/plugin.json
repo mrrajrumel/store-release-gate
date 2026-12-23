@@ -1,0 +1,14 @@
+{
+  "name": "store-release-gate",
+  "version": "1.1.0",
+  "description": "Prepare and verify Google Play and Apple App Store releases with permission gates, 30 official-source checks, screenshot review, and a local SQLite evidence log.",
+  "author": {
+    "name": "Rumel Ahmed",
+    "url": "https://github.com/mrrajrumel"
+  },
+  "homepage": "https://github.com/mrrajrumel/store-release-gate",
+  "repository": "https://github.com/mrrajrumel/store-release-gate",
+  "license": "MIT",
+  "keywords": ["google-play", "app-store", "release", "checklist", "screenshots"],
+  "skills": ["./"]
+}
