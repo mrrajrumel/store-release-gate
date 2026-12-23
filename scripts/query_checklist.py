@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Initialize and query the Store Release Gate SQLite checklist."""
+"""Initialize and query the Store Release Gate SQLite checklist.
+
+Author: Rumel Ahmed (@mrrajrumel)
+Repository: https://github.com/mrrajrumel/store-release-gate
+License: MIT
+"""
 
 from __future__ import annotations
 

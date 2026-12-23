@@ -1,6 +1,12 @@
 ---
 name: store-release-gate
 description: Prepare and verify an Android or Apple App Store release with step-by-step user permission gates, repeated re-analysis, app screenshot review and preparation, SQLite evidence logging, and official store guidance.
+license: MIT
+compatibility: Requires Python 3.10+ (standard library only) for the local SQLite CLI; checklist and screenshot guidance work in any AI chat.
+metadata:
+  author: "Rumel Ahmed (@mrrajrumel)"
+  repository: "https://github.com/mrrajrumel/store-release-gate"
+  platforms: "android, apple"
 ---
 
 # Store Release Gate
@@ -116,3 +122,8 @@ All paths below are relative to the directory containing this `SKILL.md` (`<skil
 - Do not store credentials, private keys, personal data, or unreleased binaries in this repository, screenshots, or the SQLite database.
 - Keep evidence notes factual, minimal, and free of secrets.
 - Preserve each platform's official policy wording by linking to the source rather than copying long passages.
+
+## Attribution
+
+Created by **Rumel Ahmed ([`@mrrajrumel`](https://github.com/mrrajrumel))** · Repository: <https://github.com/mrrajrumel/store-release-gate> · Licensed under the **MIT License** (retain the copyright and license notice in copies or forks).
+

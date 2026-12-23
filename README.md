@@ -1,56 +1,90 @@
 <div align="center">
 
-<img src="assets/hero-banner.svg" alt="Store Release Gate — ship with evidence, not guesswork" width="100%">
+<!-- ===================================================================== -->
+<!-- 1. HERO BANNER, AUTO-TYPING TAGLINE & METRIC BADGES                   -->
+<!-- ===================================================================== -->
+<img src="assets/hero-banner.svg" alt="Store Release Gate — ship with evidence, not guesswork" width="100%" />
 
-# Store Release Gate
+<h1>Store Release Gate</h1>
 
-**AI Agent Skill + local checklist for Google Play and Apple App Store release readiness.**<br>
-30 official-source checks, SQLite evidence log, and a clear `READY` / `BLOCKED` gate.
+<p align="center">
+  <a href="https://github.com/mrrajrumel/store-release-gate">
+    <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=16&duration=2800&pause=900&color=56E0C1&center=true&vCenter=true&width=720&lines=AI+Agent+Skill+%26+Plugin+for+Google+Play+%26+Apple+App+Store;30+Official-Source+Checks+%E2%80%A2+Local+SQLite+Evidence+Log+%E2%80%A2+READY%2FBLOCKED+Gate;Permission-Gated+Steps+%E2%80%A2+Iterative+Re-Analysis+%E2%80%A2+App+Screenshots+Runbook;Works+in+Claude%2C+ChatGPT%2C+Gemini%2C+Cursor%2C+Copilot%2C+Codex+%26+Any+AI+Chat" alt="Store Release Gate Tagline" />
+  </a>
+</p>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-168b6c?style=flat-square)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-172c3c?style=flat-square)](scripts/query_checklist.py)
-[![Checks: 30](https://img.shields.io/badge/Checks-30_(15_Android_%C2%B7_15_Apple)-168b6c?style=flat-square)](#android-vs-apple-checks-30-total)
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-SKILL.md-101b2d?style=flat-square)](SKILL.md)
-[![Dependencies: None](https://img.shields.io/badge/Dependencies-stdlib_only-172c3c?style=flat-square)](scripts/query_checklist.py)
+<p align="center">
+  <strong>AI Agent Skill + local checklist for Google Play and Apple App Store release readiness. 30 checks, evidence log, READY/BLOCKED gate.</strong>
+</p>
 
-<p>
-  <a href="#quick-start">Quick Start</a> ·
-  <a href="#use-in-any-ai-chat--coding-agent">Use in Any AI Chat</a> ·
-  <a href="#how-it-works">Workflow</a> ·
-  <a href="#android-vs-apple-checks-30-total">All 30 Checks</a> ·
-  <a href="#about">About</a> ·
-  <a href="#faq">FAQ</a> ·
-  <a href="#official-store-guidance">Official Docs</a>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-168b6c?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License: MIT" /></a>
+  <a href="scripts/query_checklist.py"><img src="https://img.shields.io/badge/Python-3.10%2B-172c3c?style=flat-square&logo=python&logoColor=56e0c1" alt="Python 3.10+" /></a>
+  <a href="#all-30-release-checks"><img src="https://img.shields.io/badge/Checks-30_(15_Android_%C2%B7_15_Apple)-168b6c?style=flat-square" alt="30 Release Checks" /></a>
+  <a href="SKILL.md"><img src="https://img.shields.io/badge/Agent_Skill-SKILL.md-101b2d?style=flat-square&logo=github&logoColor=56e0c1" alt="Agent Skill" /></a>
+  <a href="https://github.com/mrrajrumel/store-release-gate/stargazers"><img src="https://img.shields.io/github/stars/mrrajrumel/store-release-gate?style=flat-square&color=172c3c&labelColor=101b2d" alt="GitHub Stars" /></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_Start-3_Steps-168b6c?style=for-the-badge" alt="Quick Start" /></a>
+  <a href="#use-on-any-ai-platform"><img src="https://img.shields.io/badge/Import_in_Any_AI_Chat-GitHub_Link-172c3c?style=for-the-badge&logo=github&logoColor=56e0c1" alt="Import in Any AI Chat" /></a>
+  <a href="commands/screenshots.md"><img src="https://img.shields.io/badge/App_Screenshots-Runbook-101b2d?style=for-the-badge" alt="App Screenshots Runbook" /></a>
 </p>
 
 </div>
 
-> [!IMPORTANT]
-> **Store Release Gate is a local evidence tracker only.** It does **not** upload builds, change store-console settings, submit for review, or publish apps. A **`READY`** result means only that blocking checklist items in your local database have recorded evidence—it **does not guarantee store approval**.
+<!-- Notice Card (Full-width single column — never squishes on mobile) -->
+<table width="100%" bgcolor="#101b2d" border="0" cellpadding="18" cellspacing="0">
+  <tr>
+    <td align="center" bgcolor="#101b2d">
+      <p><strong>IMPORTANT — Local Evidence Gate Only</strong></p>
+      <p>Store Release Gate does <strong>not</strong> upload builds, edit store consoles, submit for review, or publish apps.<br />
+      A <strong><code>READY</code></strong> result means only that blocking checks in your local checklist have recorded evidence — <strong>it does not guarantee store approval.</strong></p>
+    </td>
+  </tr>
+</table>
+
+<br />
+
+<!-- ===================================================================== -->
+<!-- 2. SUPPORTED AI PLATFORMS (AUTO-WRAPS CLEANLY ON MOBILE)              -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-AI%20Platforms-172c3c?style=flat&logo=openai&logoColor=56e0c1" alt="AI Platforms" /> Works Across AI Chats & Coding Agents
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20%26%20Claude%20Code-101b2d?style=for-the-badge&logo=anthropic&logoColor=D97757" alt="Claude & Claude Code" />
+  <img src="https://img.shields.io/badge/Google%20Gemini-101b2d?style=for-the-badge&logo=googlegemini&logoColor=4285F4" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/ChatGPT%20%26%20OpenAI-101b2d?style=for-the-badge&logo=openai&logoColor=10A37F" alt="ChatGPT & OpenAI" />
+  <img src="https://img.shields.io/badge/Cursor%20AI-101b2d?style=for-the-badge&logo=visualstudiocode&logoColor=56e0c1" alt="Cursor AI" />
+  <img src="https://img.shields.io/badge/GitHub%20Copilot-101b2d?style=for-the-badge&logo=githubcopilot&logoColor=ffffff" alt="GitHub Copilot" />
+  <img src="https://img.shields.io/badge/Codex%20%26%20Any%20Agent-101b2d?style=for-the-badge&logo=github&logoColor=56e0c1" alt="Codex & Any Agent" />
+</p>
+
+Built as a portable, open-standard [Agent Skill](https://agentskills.io/specification) — drop it into coding agents, upload it as a skill package, or paste the GitHub link into any link-enabled AI chat. Every workflow enforces:
+
+- **Permission at every step:** Asks for your explicit approval before running commands, editing files, capturing/modifying screenshots, or writing to SQLite.
+- **Iterative re-analysis:** Re-verifies affected checks, metadata, and screenshots after every change against current official store documentation.
+- **App screenshots handled end to end:** Inventories, plans, audits, and verifies store screenshots via [`commands/screenshots.md`](commands/screenshots.md).
+- **Existing databases stay untouched:** `list` and `release status` are strictly read-only — older databases work accurately with **zero modifications** and no need to re-run `init`.
 
 ---
 
-## At a Glance
+<!-- ===================================================================== -->
+<!-- 3. 3-STEP QUICK START (LOCAL CLI)                                     -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-Quick%20Start-172c3c?style=flat&logo=python&logoColor=56e0c1" alt="Quick Start" /> 3-Step Quick Start (Local SQLite CLI)
 
-| Android — Google Play | Apple — App Store | Skill Protocol & CLI |
-| :--- | :--- | :--- |
-| **15 checks** (`13` blockers · `2` advisories)<br>Signing, AAB, target API, permissions, Data safety, privacy, screenshots, billing, testing track, and rollout. | **15 checks** (`13` blockers · `2` advisories)<br>Signing, archive & SDK, App Review Guidelines, App Privacy, screenshots, age rating, export compliance, IAP, and TestFlight. | **Permission-gated · Iterative · Local-first**<br>Asks approval at every step, re-analyzes after each change, handles app screenshots, and logs evidence in Python 3.10+ / SQLite (stdlib only). |
+Requires **Python 3.10+** (standard library only — zero external dependencies). Use `python` instead of `python3` if Python 3 is mapped to `python` on your system.
 
----
-
-## Quick Start
-
-Requires **Python 3.10+** (standard library only). Use `python` instead of `python3` if Python 3 is mapped to `python` on your system.
-
-### 1. Initialize the database
+**Step 1 — Initialize the database** *(creates `release-gate.sqlite3`; skip for existing databases)*
 
 ```console
 python3 scripts/query_checklist.py init
 ```
 
-Creates `release-gate.sqlite3` in the current directory and seeds all 30 checks (15 Android, 15 Apple). Keep the database outside the repository with `--db PATH` before any subcommand or via the `STORE_RELEASE_GATE_DB` environment variable.
+<sub>Store the database outside the repository with `--db PATH` before any subcommand or via the `STORE_RELEASE_GATE_DB` environment variable.</sub>
 
-### 2. Create a release and record checks
+**Step 2 — Create a release and record verified evidence**
 
 ```console
 # Google Play (Android)
@@ -59,45 +93,56 @@ python3 scripts/query_checklist.py release create android com.example.shop 2.4.0
 # Apple App Store (iOS / iPadOS)
 python3 scripts/query_checklist.py release create apple com.example.shop 2.4.0 app-store
 
-# List checks for a platform (optional --category filter, e.g. Build or Privacy)
+# List checks (read-only; optional --category filter, e.g. Build or Privacy)
 python3 scripts/query_checklist.py list android --category Build
 
-# Record verified evidence (replace 1 and the check key with values printed by the CLI)
+# Record evidence (replace 1 and check key with values printed by the CLI)
 python3 scripts/query_checklist.py check set 1 android-signing passed --evidence "CI build 842; upload key verified"
 ```
 
-| Status | `--evidence` required? | Counts as blocking? | When to use |
-| :--- | :---: | :---: | :--- |
-| `passed` | Yes | Resolved | Verified with observable evidence (build, device test, console check) |
-| `not_applicable` | Yes | Resolved | Genuinely does not apply to this app; state why in `--evidence` |
-| `blocked` | Yes | Unresolved | Known failure or missing requirement |
-| `pending` | No | Unresolved | Not yet verified |
+- **`passed`** — Verified with observable evidence (`--evidence` required; resolves blocker)
+- **`not_applicable`** — Genuinely does not apply; explain why (`--evidence` required; resolves blocker)
+- **`blocked`** — Known failure or missing requirement (`--evidence` required; stays unresolved)
+- **`pending`** — Not yet verified (`--evidence` optional; stays unresolved)
 
-### 3. Check the release gate
+**Step 3 — Check the release gate** *(strictly read-only)*
 
 ```console
 python3 scripts/query_checklist.py release status 1
 ```
 
-The CLI prints **`READY`** when zero blocking checks remain unresolved, or **`BLOCKED`** along with the exact unresolved blocker keys. Advisory checks are tracked separately. Run `python3 scripts/query_checklist.py --help` for full usage.
+Prints **`READY`** when zero blocking checks remain unresolved, or **`BLOCKED`** with the exact unresolved blocker keys. Advisories are reported separately. Run `python3 scripts/query_checklist.py --help` for full options.
 
-Runbooks: [Android (Google Play)](commands/android.md) · [Apple (App Store)](commands/apple.md) · [App Screenshots & Listing Assets](commands/screenshots.md).
+<p align="center">
+  <a href="commands/android.md"><img src="https://img.shields.io/badge/Android_Runbook-Google_Play-172c3c?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Android Runbook" /></a>
+  <a href="commands/apple.md"><img src="https://img.shields.io/badge/Apple_Runbook-App_Store-172c3c?style=for-the-badge&logo=apple&logoColor=white" alt="Apple Runbook" /></a>
+  <a href="commands/screenshots.md"><img src="https://img.shields.io/badge/Screenshots_Runbook-Audit_%26_Prep-168b6c?style=for-the-badge&logo=googlephotos&logoColor=white" alt="Screenshots Runbook" /></a>
+</p>
 
 ---
 
-## Use in Any AI Chat & Coding Agent
+<!-- ===================================================================== -->
+<!-- 4. USE ON ANY AI PLATFORM (LINK IMPORT + COLLAPSIBLE INSTALLERS)      -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-Install%20%26%20Import-172c3c?style=flat&logo=github&logoColor=56e0c1" alt="Install & Import" /> Use on Any AI Platform
 
-You can bring this skill into **AI chats** (via GitHub link import, raw URL, or skill upload) and **coding agents** (via `npx skills` or manual copy).
+<!-- Full-width Highlight Card for GitHub Link Import -->
+<table width="100%" bgcolor="#172c3c" border="0" cellpadding="18" cellspacing="0">
+  <tr>
+    <td align="center" bgcolor="#172c3c">
+      <h4>Import into Any AI Chat Using the GitHub Link</h4>
+      <p>Paste the repository link — or the direct raw <code>SKILL.md</code> link — into any AI chat with GitHub or web URL access:</p>
+      <p><strong>Repository:</strong> <code>https://github.com/mrrajrumel/store-release-gate</code><br />
+      <strong>Raw SKILL.md:</strong> <code>https://raw.githubusercontent.com/mrrajrumel/store-release-gate/main/SKILL.md</code></p>
+      <sub>Chats with link/GitHub access provide full checklist &amp; screenshot guidance. Running <code>scripts/query_checklist.py</code> and writing to local SQLite requires local files + Python 3.10+.</sub>
+    </td>
+  </tr>
+</table>
 
-### Import with a GitHub link (any AI chat with link, web, or GitHub access)
-
-In any AI chat that lets you import from GitHub or read public URLs, paste the repository link—or the direct raw `SKILL.md` link—along with this starter prompt:
-
-- **Repository URL:** `https://github.com/mrrajrumel/store-release-gate`
-- **Direct `SKILL.md` URL:** `https://raw.githubusercontent.com/mrrajrumel/store-release-gate/main/SKILL.md`
+<br />
 
 ```text
-Import and follow the Store Release Gate skill from:
+Import and follow the Store Release Gate skill by Rumel Ahmed (@mrrajrumel) from:
 https://github.com/mrrajrumel/store-release-gate
 
 Prepare a release-readiness review for my app:
@@ -109,15 +154,12 @@ Prepare a release-readiness review for my app:
 
 Rules:
 - Ask my permission before every step, edit, capture, or database write.
-- Re-analyze after every change and check against current official store docs.
+- Re-analyze after every change and verify against current official store docs.
 - Include full app screenshot review/preparation guidance.
 ```
 
-> [!TIP]
-> **What works where:** Chats with web or GitHub import read `SKILL.md` and the platform runbooks to walk you through the checklist. Running `scripts/query_checklist.py` and saving a local SQLite database requires an agent or environment with access to the cloned files and a local Python 3.10+ runtime.
-
 <details>
-<summary><strong>Install in a coding agent (<code>npx skills</code> or manual copy)</strong></summary>
+<summary><strong>Install in a Coding Agent (<code>npx skills</code> or Manual Copy)</strong></summary>
 
 The root-level [`SKILL.md`](SKILL.md) follows the open [Agent Skills specification](https://agentskills.io/specification). Install it with the community Skills CLI (`npx skills`, requires Node.js):
 
@@ -132,18 +174,18 @@ npx skills add mrrajrumel/store-release-gate
 npx skills add mrrajrumel/store-release-gate --all
 npx skills add mrrajrumel/store-release-gate --all --global
 
-# Install for one specific agent (e.g., claude-code, codex, gemini-cli, antigravity, github-copilot, cursor)
+# Install for one agent (e.g., claude-code, codex, gemini-cli, antigravity, github-copilot, cursor)
 npx skills add mrrajrumel/store-release-gate --skill store-release-gate --agent AGENT_ID
 ```
 
-**Manual install (no Node.js required):** Copy this repository directory—keeping `SKILL.md`, `commands/`, `schema/`, and `scripts/` at its root—into your agent's project or user-level skills folder. Reopen or refresh the agent if it does not detect the skill right away.
+**Manual install (no Node.js required):** Copy this repository folder — keeping `SKILL.md`, `LICENSE`, `commands/`, `schema/`, and `scripts/` intact at its root — into your agent's project or user-level skills directory. Refresh or reopen the agent if it does not detect the skill immediately.
 
 </details>
 
 <details>
-<summary><strong>Upload as a skill ZIP (Claude, ChatGPT, or chats without URL import)</strong></summary>
+<summary><strong>Upload as a Skill ZIP (Claude, ChatGPT, or Chats Without URL Access)</strong></summary>
 
-Create a ZIP with `SKILL.md` at the top level alongside `commands/`, `schema/`, `scripts/`, and `assets/` (do **not** wrap them inside an extra `store-release-gate-main/` folder):
+Create a ZIP with `SKILL.md` at the top level alongside `LICENSE`, `commands/`, `schema/`, `scripts/`, and `assets/` (do **not** wrap them inside an extra `store-release-gate-main/` folder):
 
 - **Claude apps:** Where custom skills are available, enable code execution if required, then open **Customize → Skills → Create skill → Upload a skill**.
 - **ChatGPT:** Where Skills uploads are available for your account, open **Skills → Create → Upload from your computer**.
@@ -153,7 +195,10 @@ Create a ZIP with `SKILL.md` at the top level alongside `commands/`, `schema/`, 
 
 ---
 
-## How It Works
+<!-- ===================================================================== -->
+<!-- 5. WORKFLOW DIAGRAM (MERMAID)                                         -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-Workflow-172c3c?style=flat&logo=git&logoColor=56e0c1" alt="Workflow" /> How the Release Gate Works
 
 ```mermaid
 flowchart LR
@@ -166,48 +211,86 @@ flowchart LR
     E -- "No" --> G["READY"]
 ```
 
-`list` and `release status` are strictly read-only and compute the gate directly from your tables—existing databases work accurately with **no changes** and no need to re-run `init`. Re-running `init` preserves your releases and recorded evidence while refreshing the stored `release_gate_summary` view for direct SQL queries.
+`list` and `release status` are strictly read-only and compute the gate directly from your base tables — **existing databases work accurately with no changes and no need to re-run `init`**. Re-running `init` preserves existing releases and evidence while refreshing the stored `release_gate_summary` view for direct SQL queries.
 
 ---
 
-## Android vs. Apple Checks (30 Total)
+<!-- ===================================================================== -->
+<!-- 6. ALL 30 RELEASE CHECKS (MOBILE-FRIENDLY CARDS, NO CRAMPED TABLES)   -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-30%20Checks-172c3c?style=flat&logo=checkmarx&logoColor=56e0c1" alt="30 Release Checks" /> All 30 Release Checks (15 Android · 15 Apple)
 
-**13 blockers + 2 advisories** per platform (**26 blockers + 4 advisories** total). Exact keys, categories, and titles come directly from [`schema/release_checklist.sql`](schema/release_checklist.sql).
+Each platform includes **13 blockers** and **2 advisories** (**26 blockers + 4 advisories total**), seeded directly from [`schema/release_checklist.sql`](schema/release_checklist.sql). Expand either platform below:
 
-| # | Severity | Android — Google Play (`15`) | Apple — App Store (`15`) |
-| ---: | :---: | :--- | :--- |
-| 1 | `BLOCKER` | **Build** · `android-signing`<br>Verify Play app signing | **Build** · `apple-signing`<br>Verify distribution signing |
-| 2 | `BLOCKER` | **Build** · `android-artifact`<br>Validate release artifact | **Build** · `apple-archive`<br>Validate archive and build metadata |
-| 3 | `BLOCKER` | **Build** · `android-target-api`<br>Meet target API requirement | **Build** · `apple-platform-requirements`<br>Meet current SDK and platform requirements |
-| 4 | `BLOCKER` | **Privacy** · `android-permissions`<br>Review permissions and SDK access | **Privacy** · `apple-permissions`<br>Verify permission purpose strings |
-| 5 | `BLOCKER` | **Privacy** · `android-data-safety`<br>Complete Data safety disclosures | **Privacy** · `apple-privacy-labels`<br>Complete App Privacy details |
-| 6 | `BLOCKER` | **Privacy** · `android-privacy-policy`<br>Verify privacy policy | **Privacy** · `apple-privacy-policy`<br>Verify privacy policy URL |
-| 7 | `BLOCKER` | **Privacy** · `android-account-deletion`<br>Verify account deletion path | **Privacy** · `apple-account-deletion`<br>Implement in-app account deletion |
-| 8 | `BLOCKER` | **Policy** · `android-content-rating`<br>Complete content rating questionnaire | **Policy** · `apple-age-rating`<br>Complete age rating questionnaire |
-| 9 | `BLOCKER` | **Policy** · `android-app-access`<br>Provide reviewer access instructions | **Policy** · `apple-review-access`<br>Prepare App Review information |
-| 10 | `BLOCKER` | **Listing** · `android-store-listing`<br>Review listing and localized assets | **Listing** · `apple-metadata`<br>Review listing metadata and screenshots |
-| 11 | `BLOCKER` | **Policy** · `android-billing`<br>Validate payments and subscriptions | **Business** · `apple-in-app-purchase`<br>Validate in-app purchases |
-| 12 | `BLOCKER` | **Listing** · `android-store-presence`<br>Check availability and audience settings | **Policy** · `apple-review-guidelines`<br>Review App Review Guidelines |
-| 13 | `BLOCKER` | **Testing** · `android-testing-track`<br>Complete required testing track | **Policy** · `apple-export-compliance`<br>Resolve export compliance |
-| 14 | `ADVISORY` | **Testing** · `android-prelaunch-report`<br>Review pre-launch report | **Testing** · `apple-testflight`<br>Review TestFlight feedback |
-| 15 | `ADVISORY` | **Release** · `android-rollout`<br>Choose and verify rollout strategy | **Release** · `apple-release-options`<br>Verify release and phased-release settings |
+<details open>
+<summary><strong>Android — Google Play (15 checks: 13 Blockers · 2 Advisories)</strong></summary>
 
-> Store policies, target SDK deadlines, and console requirements change over time. Always confirm current rules in your developer console and the linked official docs on the day you submit.
+- **Build**
+  - `BLOCKER` **`android-signing`** — Verify Play app signing
+  - `BLOCKER` **`android-artifact`** — Validate release artifact
+  - `BLOCKER` **`android-target-api`** — Meet target API requirement
+- **Privacy**
+  - `BLOCKER` **`android-permissions`** — Review permissions and SDK access
+  - `BLOCKER` **`android-data-safety`** — Complete Data safety disclosures
+  - `BLOCKER` **`android-privacy-policy`** — Verify privacy policy
+  - `BLOCKER` **`android-account-deletion`** — Verify account deletion path
+- **Policy**
+  - `BLOCKER` **`android-content-rating`** — Complete content rating questionnaire
+  - `BLOCKER` **`android-app-access`** — Provide reviewer access instructions
+  - `BLOCKER` **`android-billing`** — Validate payments and subscriptions
+- **Listing**
+  - `BLOCKER` **`android-store-listing`** — Review listing and localized assets *(incl. screenshots)*
+  - `BLOCKER` **`android-store-presence`** — Check availability and audience settings
+- **Testing & Release**
+  - `BLOCKER` **`android-testing-track`** — Complete required testing track
+  - `ADVISORY` **`android-prelaunch-report`** — Review pre-launch report
+  - `ADVISORY` **`android-rollout`** — Choose and verify rollout strategy
+
+</details>
+
+<details open>
+<summary><strong>Apple — App Store (15 checks: 13 Blockers · 2 Advisories)</strong></summary>
+
+- **Build**
+  - `BLOCKER` **`apple-signing`** — Verify distribution signing
+  - `BLOCKER` **`apple-archive`** — Validate archive and build metadata
+  - `BLOCKER` **`apple-platform-requirements`** — Meet current SDK and platform requirements
+- **Privacy**
+  - `BLOCKER` **`apple-permissions`** — Verify permission purpose strings
+  - `BLOCKER` **`apple-privacy-labels`** — Complete App Privacy details
+  - `BLOCKER` **`apple-privacy-policy`** — Verify privacy policy URL
+  - `BLOCKER` **`apple-account-deletion`** — Implement in-app account deletion
+- **Policy & Business**
+  - `BLOCKER` **`apple-review-guidelines`** — Review App Review Guidelines
+  - `BLOCKER` **`apple-age-rating`** — Complete age rating questionnaire
+  - `BLOCKER` **`apple-review-access`** — Prepare App Review information
+  - `BLOCKER` **`apple-export-compliance`** — Resolve export compliance
+  - `BLOCKER` **`apple-in-app-purchase`** — Validate in-app purchases
+- **Listing**
+  - `BLOCKER` **`apple-metadata`** — Review listing metadata and screenshots
+- **Testing & Release**
+  - `ADVISORY` **`apple-testflight`** — Review TestFlight feedback
+  - `ADVISORY` **`apple-release-options`** — Verify release and phased-release settings
+
+</details>
+
+<sub>Store policies, target SDK deadlines, and console requirements change over time. Always confirm current rules in your developer console and the official docs below on the day of submission.</sub>
 
 ---
 
-## About
+<!-- ===================================================================== -->
+<!-- 7. SCREENSHOTS, LAYOUT & OFFICIAL STORE DOCS                          -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-Screenshots-172c3c?style=flat&logo=googlephotos&logoColor=56e0c1" alt="Screenshots" /> App Screenshots & Listing Assets
 
-**Store Release Gate** is an open-source release-readiness toolkit built for Android and iOS developers, indie app makers, QA engineers, and mobile release managers who want a careful, permission-gated pre-submission review before hitting submit.
+[`commands/screenshots.md`](commands/screenshots.md) guides agents through inventorying existing assets, planning honest shot lists & captions, capturing or exporting **only with your permission** (never overwriting originals), and re-analyzing every image technically, visually, and for policy compliance before logging evidence on `android-store-listing` or `apple-metadata`.
 
-- **What it helps with:** Google Play production/testing-track releases, iOS/iPadOS App Store Connect submissions, privacy & policy reconciliation, reviewer access prep, **app screenshot audit & preparation**, repeated re-analysis after every change, and auditable per-version check records.
-- **What it intentionally avoids:** Proceeding without user permission, overwriting original screenshots or binaries, storing secrets, auto-submitting builds, modifying store consoles, or pretending a checklist guarantees store approval.
-
-### Repository layout
+### <img src="https://img.shields.io/badge/-Project%20Structure-172c3c?style=flat&logo=files&logoColor=56e0c1" alt="Project Structure" /> Repository Layout
 
 ```text
 store-release-gate/
-├── SKILL.md                      # Agent Skill entry point, permission gates & loop
+├── SKILL.md                      # Agent Skill entry point, metadata, permission gates & loop
+├── LICENSE                       # MIT License — Copyright (c) 2026 Rumel Ahmed
 ├── commands/
 │   ├── android.md                # Google Play release runbook
 │   ├── apple.md                  # Apple App Store release runbook
@@ -219,52 +302,102 @@ store-release-gate/
 ├── tests/
 │   └── test_query_checklist.py   # unittest suite (python3 -m unittest discover -s tests)
 └── assets/
-    └── hero-banner.svg           # Repository banner
+    └── hero-banner.svg           # Repository hero banner
 ```
 
----
+### <img src="https://img.shields.io/badge/-Official%20Docs-172c3c?style=flat&logo=googlechrome&logoColor=56e0c1" alt="Official Store Guidance" /> Official Store Guidance
 
-## FAQ
+<p align="center">
+  <a href="https://support.google.com/googleplay/android-developer/"><img src="https://img.shields.io/badge/Google_Play-Console_Help-101b2d?style=flat-square&logo=googleplay&logoColor=3DDC84" alt="Google Play Console Help" /></a>
+  <a href="https://play.google.com/about/developer-content-policy/"><img src="https://img.shields.io/badge/Google_Play-Policy_Center-101b2d?style=flat-square&logo=googleplay&logoColor=3DDC84" alt="Google Play policy center" /></a>
+  <a href="https://support.google.com/googleplay/android-developer/answer/11926878"><img src="https://img.shields.io/badge/Android-Target_API_Requirements-101b2d?style=flat-square&logo=android&logoColor=3DDC84" alt="Android target API requirements" /></a>
+  <a href="https://support.google.com/googleplay/android-developer/answer/9866151"><img src="https://img.shields.io/badge/Google_Play-Preview_Assets_%26_Screenshots-101b2d?style=flat-square&logo=googleplay&logoColor=3DDC84" alt="Add preview assets & screenshots" /></a>
+</p>
 
-**Does this tool publish or submit an app?**
-No. It tracks local release checks and reports whether blocking items have evidence. Submit and publish through Google Play Console or App Store Connect yourself.
-
-**Does a `READY` result guarantee store approval?**
-No. `READY` means only that the blocking checks in your local checklist are resolved. Store review decisions and account-specific requirements still apply.
-
-**Does it handle app screenshots too?**
-Yes. Follow [`commands/screenshots.md`](commands/screenshots.md) to inventory existing assets, plan shots/captions, capture or edit with permission, re-analyze every image technically and visually, and record evidence under `android-store-listing` or `apple-metadata`.
-
-**Can I import this into any AI chat using just the GitHub link?**
-Yes—any AI chat that can fetch public URLs or import from GitHub can read `https://github.com/mrrajrumel/store-release-gate` (or the raw `SKILL.md` URL) to guide your review. If your chat cannot access links or upload skills, attach or paste [`SKILL.md`](SKILL.md). To run the SQLite CLI, you need local file access and Python 3.10+.
-
-**Can a blocking check be marked `not_applicable`?**
-Yes, when the requirement genuinely does not apply (for example, account deletion for an app without user accounts). You must provide a clear reason in `--evidence`.
-
-**Should I commit `release-gate.sqlite3`?**
-No. It can hold internal release notes and is ignored by `.gitignore`. Keep it outside the repo using `--db PATH` or `STORE_RELEASE_GATE_DB`.
+<p align="center">
+  <a href="https://developer.apple.com/help/app-store-connect/"><img src="https://img.shields.io/badge/Apple-App_Store_Connect_Help-101b2d?style=flat-square&logo=apple&logoColor=white" alt="App Store Connect Help" /></a>
+  <a href="https://developer.apple.com/app-store/review/guidelines/"><img src="https://img.shields.io/badge/Apple-App_Review_Guidelines-101b2d?style=flat-square&logo=apple&logoColor=white" alt="App Review Guidelines" /></a>
+  <a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/"><img src="https://img.shields.io/badge/Apple-Submit_for_App_Review-101b2d?style=flat-square&logo=apple&logoColor=white" alt="Submit an app for App Review" /></a>
+  <a href="https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/"><img src="https://img.shields.io/badge/Apple-Screenshot_Specifications-101b2d?style=flat-square&logo=apple&logoColor=white" alt="Screenshot specifications" /></a>
+</p>
 
 ---
 
-## Official Store Guidance
+<!-- ===================================================================== -->
+<!-- 8. FAQ (COLLAPSIBLE ACCORDION CARDS)                                  -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-FAQ-172c3c?style=flat&logo=readme&logoColor=56e0c1" alt="FAQ" /> Frequently Asked Questions
 
-| Google Play (Android) | Apple App Store (iOS / iPadOS) |
-| :--- | :--- |
-| [Google Play Console Help](https://support.google.com/googleplay/android-developer/) | [App Store Connect Help](https://developer.apple.com/help/app-store-connect/) |
-| [Google Play policy center](https://play.google.com/about/developer-content-policy/) | [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) |
-| [Android target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878) | [Submit an app for App Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/) |
-| [Add preview assets & screenshots](https://support.google.com/googleplay/android-developer/answer/9866151) | [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/) |
+<details>
+<summary><strong>Does this tool publish or submit an app?</strong></summary>
+<p>No. It tracks local release checks and reports whether blocking items have evidence. Submit and publish through Google Play Console or App Store Connect yourself.</p>
+</details>
+
+<details>
+<summary><strong>Does a <code>READY</code> result guarantee store approval?</strong></summary>
+<p>No. <code>READY</code> means only that the blocking checks in your local checklist are resolved. Store review decisions and account-specific requirements still apply.</p>
+</details>
+
+<details>
+<summary><strong>Can I use this on an existing SQLite database without changing it?</strong></summary>
+<p>Yes. <code>list</code> and <code>release status</code> open SQLite in read-only mode (<code>?mode=ro</code>) and compute gate counts directly from the base tables — no re-<code>init</code> or file modifications required.</p>
+</details>
+
+<details>
+<summary><strong>Does it handle app screenshots too?</strong></summary>
+<p>Yes. Follow <a href="commands/screenshots.md"><code>commands/screenshots.md</code></a> to inventory existing assets, plan shots/captions, capture or edit only with permission, re-analyze every image technically and visually, and record evidence under <code>android-store-listing</code> or <code>apple-metadata</code>.</p>
+</details>
+
+<details>
+<summary><strong>Can I import this into any AI chat with just the GitHub link?</strong></summary>
+<p>Yes — any AI chat that can fetch public URLs or import from GitHub can read <code>https://github.com/mrrajrumel/store-release-gate</code> (or the raw <code>SKILL.md</code> URL) to guide your review. If your chat cannot access links or upload skills, attach or paste <a href="SKILL.md"><code>SKILL.md</code></a>. Running the local SQLite CLI requires local file access and Python 3.10+.</p>
+</details>
+
+<details>
+<summary><strong>Can a blocking check be marked <code>not_applicable</code>?</strong></summary>
+<p>Yes, when the requirement genuinely does not apply (for example, account deletion for an app without user accounts). You must provide a clear reason in <code>--evidence</code>.</p>
+</details>
+
+<details>
+<summary><strong>Should I commit <code>release-gate.sqlite3</code>?</strong></summary>
+<p>No. It can hold internal release notes and is ignored by <code>.gitignore</code>. Keep it outside the repo using <code>--db PATH</code> or <code>STORE_RELEASE_GATE_DB</code>.</p>
+</details>
 
 ---
 
-## Creator & Related Skill Collections
+<!-- ===================================================================== -->
+<!-- 9. RELATED COLLECTIONS & FULL-WIDTH CREATOR FOOTER CARD               -->
+<!-- ===================================================================== -->
+### <img src="https://img.shields.io/badge/-More%20Skills-172c3c?style=flat&logo=github&logoColor=56e0c1" alt="Related Skill Collections" /> Related Open-Source AI Skill Collections
 
-Built by [Rumel Ahmed (`mrrajrumel`)](https://github.com/mrrajrumel) — explore other public AI skill collections:
+- **[YouTube-SEO](https://github.com/mrrajrumel/YouTube-SEO)** — YouTube and social-media workflows for creators.
+- **[web-security-skills](https://github.com/mrrajrumel/web-security-skills)** — defensive security review and hardening skills for systems you own or are authorized to assess.
+- **[claude-video-skills](https://github.com/mrrajrumel/claude-video-skills)** — video creation and editing workflows for AI coding agents.
 
-- [YouTube-SEO](https://github.com/mrrajrumel/YouTube-SEO) — YouTube and social-media workflows for creators.
-- [web-security-skills](https://github.com/mrrajrumel/web-security-skills) — defensive security review and hardening skills for systems you own or are authorized to assess.
-- [claude-video-skills](https://github.com/mrrajrumel/claude-video-skills) — video creation and editing workflows for AI coding agents.
+<br />
 
-## License
+<div align="center">
 
-Copyright (c) 2026 Rumel Ahmed. Released under the [MIT License](LICENSE).
+<table width="100%" bgcolor="#101b2d" border="0" cellpadding="20" cellspacing="0">
+  <tr>
+    <td align="center" bgcolor="#101b2d">
+      <h3>Created by Rumel Ahmed (<code>@mrrajrumel</code>)</h3>
+      <p>Full-Stack Software Engineer • UI/UX Architect • Open-Source AI Skill Creator (Sylhet &amp; London)</p>
+      <p>If this skill helped ship your app cleaner, please give the repository a <strong>Star</strong> and keep the attribution notice when sharing or remixing.</p>
+      <p align="center">
+        <a href="https://github.com/mrrajrumel/store-release-gate"><img src="https://img.shields.io/badge/%E2%AD%90%20Star%20on%20GitHub-store--release--gate-168b6c?style=for-the-badge&logo=github&logoColor=white" alt="Star store-release-gate on GitHub" /></a>
+        <a href="https://github.com/mrrajrumel"><img src="https://img.shields.io/badge/GitHub-mrrajrumel-07111d?style=for-the-badge&logo=github&logoColor=56e0c1" alt="GitHub mrrajrumel" /></a>
+        <a href="https://trytso.com"><img src="https://img.shields.io/badge/Tune_Soul_Ocean-trytso.com-07111d?style=for-the-badge&logo=googlechrome&logoColor=56e0c1" alt="Tune Soul Ocean" /></a>
+        <a href="https://linkedin.com/in/mrrajrumel"><img src="https://img.shields.io/badge/LinkedIn-mrrajrumel-07111d?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" /></a>
+        <a href="mailto:rajrum3l@gmail.com"><img src="https://img.shields.io/badge/Email-rajrum3l%40gmail.com-07111d?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Email Rumel Ahmed" /></a>
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" bgcolor="#07111d">
+      <sub>© 2026 Rumel Ahmed (<a href="https://github.com/mrrajrumel">@mrrajrumel</a>) • Released under the <a href="LICENSE">MIT License</a> • Attribution retained in <a href="SKILL.md">SKILL.md</a> &amp; <a href="scripts/query_checklist.py">query_checklist.py</a></sub>
+    </td>
+  </tr>
+</table>
+
+</div>
