@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS check_results (
 CREATE INDEX IF NOT EXISTS idx_checklist_items_platform
     ON checklist_items(platform, category, severity);
 
-CREATE VIEW IF NOT EXISTS release_gate_summary AS
+DROP VIEW IF EXISTS release_gate_summary;
+CREATE VIEW release_gate_summary AS
 SELECT
     r.id AS release_id,
     r.platform,

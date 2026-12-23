@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import os
 import sqlite3
 import sys
@@ -21,15 +22,19 @@ def connect_database(path: str) -> sqlite3.Connection:
             f"Database not found: {path}. Run `python scripts/query_checklist.py init` first."
         )
     connection = sqlite3.connect(path)
-    connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
+    except sqlite3.Error:
+        connection.close()
+        raise
     return connection
 
 
 def initialize_database(path: str) -> None:
     if not SCHEMA_PATH.is_file():
         raise FileNotFoundError(f"Schema file not found: {SCHEMA_PATH}")
-    with sqlite3.connect(path) as connection:
+    with closing(sqlite3.connect(path)) as connection:
         connection.execute("PRAGMA foreign_keys = ON")
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
     print(f"Initialized {path} with the Android and Apple release checklists.")
@@ -63,6 +68,12 @@ def create_release(
     version: str,
     channel: str,
 ) -> None:
+    app_id = app_id.strip()
+    version = version.strip()
+    channel = channel.strip()
+    for field, value in (("app_id", app_id), ("version", version), ("channel", channel)):
+        if not value:
+            raise ValueError(f"{field} must be non-empty.")
     with connection:
         cursor = connection.execute(
             "INSERT INTO releases (platform, app_id, version, channel) VALUES (?, ?, ?, ?)",
@@ -125,7 +136,8 @@ def show_release_status(connection: sqlite3.Connection, release_id: int) -> None
         SELECT ci.check_key, ci.title, cr.status
         FROM check_results AS cr
         JOIN checklist_items AS ci ON ci.id = cr.checklist_item_id
-        WHERE cr.release_id = ? AND ci.severity = 'blocker' AND cr.status != 'passed'
+        WHERE cr.release_id = ? AND ci.severity = 'blocker'
+            AND cr.status NOT IN ('passed', 'not_applicable')
         ORDER BY ci.check_key
         """,
         (release_id,),
@@ -187,7 +199,7 @@ def main() -> int:
         if args.command == "init":
             initialize_database(args.db)
             return 0
-        with connect_database(args.db) as connection:
+        with closing(connect_database(args.db)) as connection:
             if args.command == "list":
                 list_checks(connection, args.platform, args.category)
             elif args.command == "release" and args.release_command == "create":

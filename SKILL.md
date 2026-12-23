@@ -20,23 +20,40 @@ Do not infer compliance, data handling, or feature behavior from an app name. As
 
 ## Procedure
 
-1. Read the matching platform guide in `commands/`.
+1. Read the matching platform guide in `<skill-dir>/commands/` (`android.md` or `apple.md`). All paths below are relative to the directory containing this `SKILL.md` (`<skill-dir>`).
 2. Check current official store documentation and the account-specific console. Treat checklist references as starting points, not a substitute for current policy.
-3. Initialize the local database if needed:
+3. Run the CLI with `python3` (or `python` where Python 3.10+ is mapped to `python`). Use `--db PATH` before the subcommand or set `STORE_RELEASE_GATE_DB` to keep the database outside the skill directory (default: `release-gate.sqlite3` in the current working directory). Initialize the local database if needed:
 
    ```console
-   python scripts/query_checklist.py init
+   python3 <skill-dir>/scripts/query_checklist.py init
    ```
 
 4. Create a release record using the exact app identifier, version, and channel:
 
    ```console
-   python scripts/query_checklist.py release create PLATFORM APP_ID VERSION CHANNEL
+   python3 <skill-dir>/scripts/query_checklist.py release create PLATFORM APP_ID VERSION CHANNEL
    ```
 
-5. List the platform checks and verify each against observable evidence: build output, device tests, listing preview, privacy disclosures, permissions, signing configuration, and console validation.
-6. Record each result with `check set RELEASE_ID CHECK_KEY STATUS --evidence NOTE`. Use `passed` only when verified. Use `blocked` for a known failure, `pending` for unverified work, and `not_applicable` only when the check genuinely does not apply; explain why in the evidence.
-7. Query `release status RELEASE_ID`. Do not describe a release as ready unless the CLI reports `READY`. A blocked gate means unresolved blocking checks remain.
+5. List the platform checks and verify each against observable evidence: build output, device tests, listing preview, privacy disclosures, permissions, signing configuration, and console validation:
+
+   ```console
+   python3 <skill-dir>/scripts/query_checklist.py list PLATFORM
+   ```
+
+6. Record each result with:
+
+   ```console
+   python3 <skill-dir>/scripts/query_checklist.py check set RELEASE_ID CHECK_KEY STATUS --evidence NOTE
+   ```
+
+   Use `passed` only when verified. Use `blocked` for a known failure, `pending` for unverified work, and `not_applicable` only when the check genuinely does not apply; explain why in `--evidence` (required for every status except `pending`).
+7. Query release readiness:
+
+   ```console
+   python3 <skill-dir>/scripts/query_checklist.py release status RELEASE_ID
+   ```
+
+   Do not describe a release as ready unless the CLI reports `READY`. A blocked gate means unresolved blocking checks remain.
 8. Report the release ID, gate status, unresolved blocker keys, and any advisory items. Never claim that a store has approved or published a build based only on this checklist.
 
 ## Guardrails

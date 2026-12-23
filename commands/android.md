@@ -32,7 +32,7 @@ References: [permissions](https://support.google.com/googleplay/android-develope
 - Preview the listing on phone and tablet. Check localized descriptions, icon, screenshots, feature graphic, contact details, and claims against the actual app.
 - Confirm country and device availability, tester eligibility, staged rollout percentage, release notes, and managed publishing settings.
 - Verify all required testing tracks and account-specific production-access requirements are complete.
-- Check the final release status in the database. Submit only when every blocking check is `passed` with a concise evidence note.
+- Check the final release status in the database. Submit only when the gate reports `READY`—every blocking check must be `passed` or marked `not_applicable` with a concise, evidence-backed reason when it genuinely does not apply.
 
 References: [store listing](https://support.google.com/googleplay/android-developer/answer/9866151), [testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465), [release management](https://support.google.com/googleplay/android-developer/answer/9859348).
 
