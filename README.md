@@ -127,7 +127,7 @@ This project is for Android and iOS developers, indie app makers, QA engineers, 
 
 ## Related AI skill collections
 
-Created by [Rumel Ahmed (`mrrajrumel`)](https://github.com/mrrajrumel). Explore the other public skill collections:
+Created by [Rumel Ahmed (`mrrajrumel`)](https://github.com/mrrajrumel), a full-stack software engineer and open-source AI skill creator working between Sylhet, Bangladesh, and London, United Kingdom. Explore the other public skill collections:
 
 - [YouTube-SEO](https://github.com/mrrajrumel/YouTube-SEO) — YouTube and social-media workflows for creators.
 - [web-security-skills](https://github.com/mrrajrumel/web-security-skills) — defensive security review and hardening skills for code and systems you own or are authorized to assess.
