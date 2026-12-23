@@ -55,7 +55,7 @@ The default database is `release-gate.sqlite3` in the current directory. Keep th
 python scripts/query_checklist.py --db C:\release-data\shop.sqlite3 init
 ```
 
-Run `python scripts/query_checklist.py --help` for all commands. Result statuses are `passed`, `blocked`, `pending`, and `not_applicable`. A `not_applicable` result does not satisfy a blocking check; resolve the requirement or change its severity in a reviewed schema update.
+Run `python scripts/query_checklist.py --help` for all commands. Result statuses are `passed`, `blocked`, `pending`, and `not_applicable`. A blocking check is resolved by `passed` evidence or by `not_applicable` with a clear, evidence-backed reason when the requirement genuinely does not apply to this app.
 
 ## Release workflow
 

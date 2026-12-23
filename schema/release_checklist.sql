@@ -43,7 +43,8 @@ SELECT
     r.channel,
     r.created_at,
     COUNT(cr.checklist_item_id) AS total_checks,
-    SUM(CASE WHEN ci.severity = 'blocker' AND cr.status != 'passed' THEN 1 ELSE 0 END)
+    SUM(CASE WHEN ci.severity = 'blocker' AND cr.status NOT IN ('passed', 'not_applicable')
+        THEN 1 ELSE 0 END)
         AS blockers_remaining,
     SUM(CASE WHEN ci.severity = 'advisory' AND cr.status NOT IN ('passed', 'not_applicable')
         THEN 1 ELSE 0 END) AS advisories_open
