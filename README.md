@@ -396,7 +396,7 @@ flowchart LR
 
 <details>
 <summary><strong>Do I need a Cloudflare API token?</strong></summary>
-<p>No. Only someone deploying the optional <a href="worker/">usage Worker</a> needs one, in a git-ignored <code>.env</code>. The CLI never reads it. To rotate it, see the <a href="docs/TUTORIAL.md#8-rotate-the-cloudflare-api-token">tutorial</a>.</p>
+<p>No. Even the optional <a href="worker/">usage Worker</a> can be <a href="docs/TUTORIAL.md#deploy-from-the-cloudflare-dashboard">deployed from the Cloudflare dashboard</a> without creating one. You need a token only to deploy from your own computer or to query the results, and it belongs in a git-ignored <code>.env</code>. The CLI never uses it. To rotate it, see the <a href="docs/TUTORIAL.md#8-rotate-the-cloudflare-api-token">tutorial</a>.</p>
 </details>
 
 <details>
