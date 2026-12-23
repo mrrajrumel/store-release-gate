@@ -2,81 +2,162 @@
 
 ![Store Release Gate — ship with evidence, not guesswork](assets/hero-banner.svg)
 
-**A practical, evidence-based release checklist for Google Play and the Apple App Store.** The included SQLite database tracks requirements per app version and prevents a release from being marked ready while a blocking check is unresolved.
+**Store Release Gate is an open-source Android and iOS app release-readiness checklist for Google Play and the Apple App Store.** It helps app developers and release teams verify a specific app version, record evidence, find submission blockers, and decide whether a build is ready to submit.
 
-## What is included
+Use the included **Agent Skill** to guide a release review in a compatible AI coding agent. Use the local **Python and SQLite CLI** to track checks, evidence notes, and readiness for each release. It does not submit, approve, or publish your app.
 
-- Platform-specific release guidance for Android and Apple in `commands/`.
-- A reusable agent workflow in `SKILL.md`.
-- An SQLite schema with 30 actionable checks, official reference links, release records, and auditable check results.
-- A dependency-free Python CLI for initializing the database, creating releases, recording evidence, and checking the release gate.
+## What it checks
 
-This project is a release-management aid, not a guarantee of store approval. Store requirements change; confirm the linked official guidance and the requirements shown in your developer account before each submission.
+- **Android and Google Play:** app signing, Android App Bundle, target API, permissions, Data safety, privacy policy, reviewer access, content ratings, store listing, billing, account deletion, testing tracks, and rollout.
+- **iPhone and iPad apps:** distribution signing, archive and SDK requirements, App Review Guidelines, App Privacy details, purpose strings, account deletion, reviewer access, age ratings, export compliance, in-app purchases, listing metadata, and release options.
+- **Release evidence:** versioned release records, per-check results, source links to current official store guidance, and a clear `READY` or `BLOCKED` status.
 
-## Requirements
+There are 30 seeded checks: 15 for Android and 15 for Apple. Store policies, target SDK deadlines, and console requirements can change; confirm current requirements in your developer account and the linked official documentation before submitting.
 
-- Python 3.10 or later (uses only the Python standard library).
+## Quick start: run the release checklist
 
-## Quick start
+Requirements: Python 3.10 or later. The CLI uses only the Python standard library.
 
-From the repository root, initialize the local database:
+Initialize the local SQLite database from the repository root:
 
 ```console
 python scripts/query_checklist.py init
 ```
 
-Create a release record. Choose `android` or `apple`, then provide your app identifier, version, and release channel:
+Create one release record for the app version and destination you intend to submit:
 
 ```console
 python scripts/query_checklist.py release create android com.example.shop 2.4.0 production
 ```
 
-See the checks for that platform:
+For an Apple App Store submission, use `apple` and your bundle ID:
+
+```console
+python scripts/query_checklist.py release create apple com.example.shop 2.4.0 app-store
+```
+
+List checks for a platform:
 
 ```console
 python scripts/query_checklist.py list android
+python scripts/query_checklist.py list apple
 ```
 
-Record a result using a checklist key printed by `list`. Blocking checks need a `passed` result before the gate opens. Include a short evidence note for traceability:
+Record a check only after verifying it. Include a short note describing the evidence:
 
 ```console
-python scripts/query_checklist.py check set 1 android-signing "passed" --evidence "CI build 842; Play app-signing certificate verified"
+python scripts/query_checklist.py check set 1 android-signing passed --evidence "CI build 842; upload key verified"
 ```
 
-Review the gate at any time:
+Use `blocked` for a known problem, `pending` for unfinished work, or `not_applicable` only when the requirement genuinely does not apply; a non-pending result needs an evidence note. Then review the gate:
 
 ```console
 python scripts/query_checklist.py release status 1
 ```
 
-The default database is `release-gate.sqlite3` in the current directory. Keep this local file out of source control; it can contain internal release notes. To use a different path, pass `--db` before the subcommand:
+The gate reports `READY` when no blocking checks remain unresolved. Advisory checks are reported separately. Use the release ID and check keys printed by the CLI for your own app; `1` and `android-signing` above are examples.
+
+The default database is `release-gate.sqlite3` in the current directory. It can contain internal release notes, so do not commit it. Set a custom path with `--db` before the command:
 
 ```console
-python scripts/query_checklist.py --db C:\release-data\shop.sqlite3 init
+python scripts/query_checklist.py --db path/to/shop.sqlite3 init
 ```
 
-Run `python scripts/query_checklist.py --help` for all commands. Result statuses are `passed`, `blocked`, `pending`, and `not_applicable`. A blocking check is resolved by `passed` evidence or by `not_applicable` with a clear, evidence-backed reason when the requirement genuinely does not apply to this app.
+Run `python scripts/query_checklist.py --help` for all commands. See the [Android release runbook](commands/android.md) and [Apple App Store release runbook](commands/apple.md) for platform-specific steps.
 
-## Release workflow
+## Install the AI skill in a coding agent
 
-1. Read the platform guide: [Android](commands/android.md) or [Apple](commands/apple.md).
-2. Initialize the database and create one release record per intended submission.
-3. Verify every checklist item against the actual build, listing, policy answers, and review notes.
-4. Record `passed` with concrete evidence only after verification. Record blockers and their resolution in the evidence note.
-5. Confirm `READY` in the release status output, then submit through the official developer console.
-6. Preserve the release record and evidence notes with the build and submission identifiers.
+The root-level [`SKILL.md`](SKILL.md) follows the open [Agent Skills specification](https://agentskills.io/specification). Install it with the community Skills CLI (`npx skills`); the CLI discovers skills at a repository root and supports many coding agents.
 
-## Sources
+Preview the skill before installing:
 
-Checklist entries link directly to official Google Play and Apple resources. Key references:
+```console
+npx skills add mrrajrumel/store-release-gate --list
+```
+
+Install to the detected agents for the current project:
+
+```console
+npx skills add mrrajrumel/store-release-gate
+```
+
+Install to all supported agents without interactive prompts, or install for your user account across projects:
+
+```console
+npx skills add mrrajrumel/store-release-gate --all
+npx skills add mrrajrumel/store-release-gate --all --global
+```
+
+To select one agent, replace `AGENT_ID` with a supported ID:
+
+```console
+npx skills add mrrajrumel/store-release-gate --skill store-release-gate --agent AGENT_ID
+```
+
+Examples of agent IDs include `claude-code`, `codex`, `gemini-cli`, `antigravity`, `github-copilot`, and `cursor`. Choose the ID supported by your installed agent; use `--all` to target all agents supported by the CLI. After installation, reopen or refresh the agent if it does not immediately detect the skill. The Skills CLI requires Node.js; the manual copy and chat-upload options below do not require it.
+
+### GitHub Copilot, VS Code, Claude Code, Codex, Gemini CLI, Cursor, and other agents
+
+The Skills CLI can install the skill into the project or user-level skill directory for supported agents. For example, to install it for GitHub Copilot:
+
+```console
+npx skills add mrrajrumel/store-release-gate --skill store-release-gate --agent github-copilot
+```
+
+You can also install manually: copy the repository's skill directory, keeping `SKILL.md` at its root, into the skill directory supported by your agent. Follow that agent's documentation for its project and user-level skill paths. Use the included `commands/`, `schema/`, and `scripts/` files when the agent needs to inspect the runbooks or operate the local checklist.
+
+### Import into a chat app
+
+For ChatGPT or Claude apps that provide custom skill uploads, create a ZIP of the repository's skill contents with `SKILL.md` at the top level. Include `commands/`, `schema/`, `scripts/`, and `assets/` so the skill has its supporting files. Do not put an extra `store-release-gate-main/` folder between the ZIP root and `SKILL.md`.
+
+- **Claude apps:** where custom skills are available, enable code execution if required, then open **Customize → Skills → Create skill → Upload a skill**.
+- **ChatGPT:** where Skills uploads are available for your account, open **Skills → Create → Upload from your computer**.
+- **A chat without saved-skill uploads:** attach or paste [`SKILL.md`](SKILL.md) into the conversation and ask the assistant to follow it. This applies the instructions to that conversation; it does not install a persistent skill.
+
+Chat-app skill uploads provide release guidance. Running the Python CLI and writing to a local SQLite database additionally require an agent or environment with access to this repository's files and a local Python runtime. A hosted chat without local shell or filesystem access cannot operate your local database.
+
+## Who this is for
+
+This project is for Android and iOS developers, indie app makers, QA engineers, and mobile release managers preparing a specific version for Google Play or App Store review. It is useful when you need to:
+
+- prepare a Google Play production, testing-track, or staged release;
+- prepare an iOS or iPadOS version for App Store Connect and App Review;
+- review app-store metadata, privacy declarations, signing, permissions, billing, or review access;
+- maintain an evidence-backed, repeatable pre-submission checklist for each app version.
+
+## Related AI skill collections
+
+Created by [Rumel Ahmed (`mrrajrumel`)](https://github.com/mrrajrumel). Explore the other public skill collections:
+
+- [YouTube-SEO](https://github.com/mrrajrumel/YouTube-SEO) — YouTube and social-media workflows for creators.
+- [web-security-skills](https://github.com/mrrajrumel/web-security-skills) — defensive security review and hardening skills for code and systems you own or are authorized to assess.
+- [claude-video-skills](https://github.com/mrrajrumel/claude-video-skills) — video creation and editing workflows for AI coding agents.
+
+Each collection is a separate repository. To install one of them, use its own README and repository name with the Skills CLI.
+
+## Frequently asked questions
+
+### Does this tool publish or submit an app?
+
+No. It records release checks and reports whether blocking checklist items have evidence. Submit and publish through Google Play Console or App Store Connect yourself.
+
+### Does a `READY` result guarantee store approval?
+
+No. `READY` means only that the blocking checks in this local checklist are resolved. It is not a prediction or guarantee of approval. Store review and account-specific requirements still apply.
+
+### Can I use the skill in a regular AI chat?
+
+Yes, if your chat app supports skill uploads, or by attaching `SKILL.md` to a conversation. Running the SQLite checklist requires local file and Python access; see [Import into a chat app](#import-into-a-chat-app).
+
+## Official store guidance
 
 - [Google Play Console Help](https://support.google.com/googleplay/android-developer/)
 - [Google Play policy center](https://play.google.com/about/developer-content-policy/)
 - [Android target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878)
 - [App Store Connect Help](https://developer.apple.com/help/app-store-connect/)
 - [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/)
-- [App Store Connect: submit an app](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/)
+- [Submit an app for App Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/)
 
 ## License
 
-Released under the MIT License. See the repository's license metadata on GitHub.
+No standalone license file is currently included. Check the [repository license metadata](https://github.com/mrrajrumel/store-release-gate) before reusing or redistributing this project.
