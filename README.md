@@ -76,7 +76,7 @@ Built as a portable, open-standard [Agent Skill](https://agentskills.io/specific
 
 Requires **Python 3.10+** (standard library only — zero external dependencies). Use `python` instead of `python3` if Python 3 is mapped to `python` on your system.
 
-**Step 1 — Initialize the database** *(creates `release-gate.sqlite3`; skip for existing databases)*
+<p><img src="https://img.shields.io/badge/STEP%201-Initialize%20Database-168b6c?style=flat-square" alt="Step 1" /> &nbsp;<em>Creates <code>release-gate.sqlite3</code> — skip if you already have a database</em></p>
 
 ```console
 python3 scripts/query_checklist.py init
@@ -84,7 +84,9 @@ python3 scripts/query_checklist.py init
 
 <sub>Store the database outside the repository with `--db PATH` before any subcommand or via the `STORE_RELEASE_GATE_DB` environment variable.</sub>
 
-**Step 2 — Create a release and record verified evidence**
+<br />
+
+<p><img src="https://img.shields.io/badge/STEP%202-Create%20Release%20%26%20Record%20Evidence-168b6c?style=flat-square" alt="Step 2" /></p>
 
 ```console
 # Google Play (Android)
@@ -100,12 +102,14 @@ python3 scripts/query_checklist.py list android --category Build
 python3 scripts/query_checklist.py check set 1 android-signing passed --evidence "CI build 842; upload key verified"
 ```
 
-- **`passed`** — Verified with observable evidence (`--evidence` required; resolves blocker)
-- **`not_applicable`** — Genuinely does not apply; explain why (`--evidence` required; resolves blocker)
-- **`blocked`** — Known failure or missing requirement (`--evidence` required; stays unresolved)
-- **`pending`** — Not yet verified (`--evidence` optional; stays unresolved)
+- <img src="https://img.shields.io/badge/passed-resolved-168b6c?style=flat-square" alt="passed" /> Verified with observable evidence (`--evidence` required)
+- <img src="https://img.shields.io/badge/not__applicable-resolved-172c3c?style=flat-square" alt="not_applicable" /> Genuinely does not apply; explain why (`--evidence` required)
+- <img src="https://img.shields.io/badge/blocked-unresolved-b91c1c?style=flat-square" alt="blocked" /> Known failure or missing requirement (`--evidence` required)
+- <img src="https://img.shields.io/badge/pending-unresolved-475569?style=flat-square" alt="pending" /> Not yet verified (`--evidence` optional)
 
-**Step 3 — Check the release gate** *(strictly read-only)*
+<br />
+
+<p><img src="https://img.shields.io/badge/STEP%203-Check%20Release%20Gate-168b6c?style=flat-square" alt="Step 3" /> &nbsp;<em>Strictly read-only</em></p>
 
 ```console
 python3 scripts/query_checklist.py release status 1
@@ -218,12 +222,16 @@ flowchart LR
 <!-- ===================================================================== -->
 <!-- 6. ALL 30 RELEASE CHECKS (MOBILE-FRIENDLY CARDS, NO CRAMPED TABLES)   -->
 <!-- ===================================================================== -->
-### <img src="https://img.shields.io/badge/-30%20Checks-172c3c?style=flat&logo=checkmarx&logoColor=56e0c1" alt="30 Release Checks" /> All 30 Release Checks (15 Android · 15 Apple)
+### <img src="https://img.shields.io/badge/-30%20Checks-172c3c?style=flat&logo=checkmarx&logoColor=56e0c1" alt="30 Release Checks" /> All 30 Release Checks
 
-Each platform includes **13 blockers** and **2 advisories** (**26 blockers + 4 advisories total**), seeded directly from [`schema/release_checklist.sql`](schema/release_checklist.sql). Expand either platform below:
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-15_checks_(13_blockers_%C2%B7_2_advisories)-101b2d?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Android 15 checks" />
+  <img src="https://img.shields.io/badge/Apple-15_checks_(13_blockers_%C2%B7_2_advisories)-101b2d?style=for-the-badge&logo=apple&logoColor=white" alt="Apple 15 checks" />
+  <img src="https://img.shields.io/badge/Total-30_Official--Source_Checks-168b6c?style=for-the-badge" alt="Total 30 checks" />
+</p>
 
 <details open>
-<summary><strong>Android — Google Play (15 checks: 13 Blockers · 2 Advisories)</strong></summary>
+<summary><strong>Android — Google Play (15 checks · seeded from <code>schema/release_checklist.sql</code>)</strong></summary>
 
 - **Build**
   - `BLOCKER` **`android-signing`** — Verify Play app signing
@@ -249,7 +257,7 @@ Each platform includes **13 blockers** and **2 advisories** (**26 blockers + 4 a
 </details>
 
 <details open>
-<summary><strong>Apple — App Store (15 checks: 13 Blockers · 2 Advisories)</strong></summary>
+<summary><strong>Apple — App Store (15 checks · seeded from <code>schema/release_checklist.sql</code>)</strong></summary>
 
 - **Build**
   - `BLOCKER` **`apple-signing`** — Verify distribution signing
@@ -279,31 +287,26 @@ Each platform includes **13 blockers** and **2 advisories** (**26 blockers + 4 a
 ---
 
 <!-- ===================================================================== -->
-<!-- 7. SCREENSHOTS, LAYOUT & OFFICIAL STORE DOCS                          -->
+<!-- 7. APP SCREENSHOTS BANNER CARD & OFFICIAL STORE DOCS                  -->
 <!-- ===================================================================== -->
 ### <img src="https://img.shields.io/badge/-Screenshots-172c3c?style=flat&logo=googlephotos&logoColor=56e0c1" alt="Screenshots" /> App Screenshots & Listing Assets
 
-[`commands/screenshots.md`](commands/screenshots.md) guides agents through inventorying existing assets, planning honest shot lists & captions, capturing or exporting **only with your permission** (never overwriting originals), and re-analyzing every image technically, visually, and for policy compliance before logging evidence on `android-store-listing` or `apple-metadata`.
+<table width="100%" bgcolor="#172c3c" border="0" cellpadding="20" cellspacing="0">
+  <tr>
+    <td align="center" bgcolor="#172c3c">
+      <h4>End-to-End Store Screenshot Audit &amp; Preparation</h4>
+      <p><strong>Inventory &amp; Gap Check</strong> • <strong>Permission-Gated Capture &amp; Export</strong> • <strong>Visual + Policy Re-Analysis Loop</strong></p>
+      <p>Checks format, dimensions, orientation, alpha/transparency, locale accuracy, real candidate UI, legibility, and truthful claims before recording evidence on <code>android-store-listing</code> or <code>apple-metadata</code>. Originals are never overwritten without approval.</p>
+      <p align="center">
+        <a href="commands/screenshots.md"><img src="https://img.shields.io/badge/Open_Runbook-commands%2Fscreenshots.md-168b6c?style=for-the-badge" alt="Open Screenshots Runbook" /></a>
+        <a href="https://support.google.com/googleplay/android-developer/answer/9866151"><img src="https://img.shields.io/badge/Google_Play-Preview_Specs-101b2d?style=for-the-badge&logo=googleplay&logoColor=3DDC84" alt="Google Play Preview Specs" /></a>
+        <a href="https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/"><img src="https://img.shields.io/badge/Apple-Screenshot_Specs-101b2d?style=for-the-badge&logo=apple&logoColor=white" alt="Apple Screenshot Specs" /></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
-### <img src="https://img.shields.io/badge/-Project%20Structure-172c3c?style=flat&logo=files&logoColor=56e0c1" alt="Project Structure" /> Repository Layout
-
-```text
-store-release-gate/
-├── SKILL.md                      # Agent Skill entry point, metadata, permission gates & loop
-├── LICENSE                       # MIT License — Copyright (c) 2026 Rumel Ahmed
-├── commands/
-│   ├── android.md                # Google Play release runbook
-│   ├── apple.md                  # Apple App Store release runbook
-│   └── screenshots.md            # App screenshots audit, prep & re-analysis runbook
-├── schema/
-│   └── release_checklist.sql     # SQLite schema, view, and 30 seeded checks
-├── scripts/
-│   └── query_checklist.py        # Standard-library CLI (init, list, release, check)
-├── tests/
-│   └── test_query_checklist.py   # unittest suite (python3 -m unittest discover -s tests)
-└── assets/
-    └── hero-banner.svg           # Repository hero banner
-```
+<br />
 
 ### <img src="https://img.shields.io/badge/-Official%20Docs-172c3c?style=flat&logo=googlechrome&logoColor=56e0c1" alt="Official Store Guidance" /> Official Store Guidance
 
@@ -370,9 +373,15 @@ store-release-gate/
 <!-- ===================================================================== -->
 ### <img src="https://img.shields.io/badge/-More%20Skills-172c3c?style=flat&logo=github&logoColor=56e0c1" alt="Related Skill Collections" /> Related Open-Source AI Skill Collections
 
-- **[YouTube-SEO](https://github.com/mrrajrumel/YouTube-SEO)** — YouTube and social-media workflows for creators.
-- **[web-security-skills](https://github.com/mrrajrumel/web-security-skills)** — defensive security review and hardening skills for systems you own or are authorized to assess.
-- **[claude-video-skills](https://github.com/mrrajrumel/claude-video-skills)** — video creation and editing workflows for AI coding agents.
+<p align="center">
+  <a href="https://github.com/mrrajrumel/YouTube-SEO"><img src="https://img.shields.io/badge/YouTube--SEO-Creator_Workflows-172c3c?style=for-the-badge&logo=youtube&logoColor=FF0000" alt="YouTube-SEO" /></a>
+  <a href="https://github.com/mrrajrumel/web-security-skills"><img src="https://img.shields.io/badge/web--security--skills-Defensive_Security-172c3c?style=for-the-badge&logo=letsencrypt&logoColor=56e0c1" alt="web-security-skills" /></a>
+  <a href="https://github.com/mrrajrumel/claude-video-skills"><img src="https://img.shields.io/badge/claude--video--skills-Video_Workflows-172c3c?style=for-the-badge&logo=anthropic&logoColor=D97757" alt="claude-video-skills" /></a>
+</p>
+
+<p align="center">
+  <sub>YouTube &amp; social-media workflows · defensive security review &amp; hardening for authorized systems · video creation &amp; editing workflows for AI coding agents</sub>
+</p>
 
 <br />
 
