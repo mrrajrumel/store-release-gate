@@ -4,8 +4,8 @@
 
 # Store Release Gate
 
-**Evidence-backed release checklists for Google Play and the Apple App Store.**<br>
-A local SQLite gate and open [Agent Skill](https://agentskills.io/specification) that helps you ship with verifiable evidence instead of guesswork.
+**AI Agent Skill + local checklist for Google Play and Apple App Store release readiness.**<br>
+30 official-source checks, SQLite evidence log, and a clear `READY` / `BLOCKED` gate.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-168b6c?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-172c3c?style=flat-square)](scripts/query_checklist.py)
