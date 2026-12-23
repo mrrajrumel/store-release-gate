@@ -1,0 +1,15 @@
+{
+  "name": "store-release-gate",
+  "description": "Release-readiness skill for Google Play and the Apple App Store.",
+  "owner": {
+    "name": "Rumel Ahmed",
+    "url": "https://github.com/mrrajrumel"
+  },
+  "plugins": [
+    {
+      "name": "store-release-gate",
+      "source": "./",
+      "description": "Prepare and verify Google Play and Apple App Store releases with a local evidence log."
+    }
+  ]
+}

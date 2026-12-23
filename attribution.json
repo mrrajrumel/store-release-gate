@@ -1,0 +1,14 @@
+{
+  "name": "store-release-gate",
+  "version": "1.1.0",
+  "upstream": {
+    "author": "Rumel Ahmed",
+    "handle": "mrrajrumel",
+    "repository": "https://github.com/mrrajrumel/store-release-gate",
+    "license": "MIT"
+  },
+  "distribution": {
+    "maintainer": "mrrajrumel",
+    "repository": "https://github.com/mrrajrumel/store-release-gate"
+  }
+}

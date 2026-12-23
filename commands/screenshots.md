@@ -1,3 +1,7 @@
+---
+description: App screenshots runbook - audit, plan, capture, and re-verify store listing images.
+---
+
 # App screenshots and listing assets runbook
 
 Use this runbook to audit, plan, capture, edit, and re-verify app screenshots (and related store imagery such as feature graphics) for Google Play and the Apple App Store.
@@ -10,7 +14,7 @@ Store image specs, device classes, required counts, and format rules change over
 
 - **Google Play:** [Add preview assets to showcase your app](https://support.google.com/googleplay/android-developer/answer/9866151) (covers phone, tablet, foldable, Chromebook, Android TV, Wear OS, Android Automotive OS, Android XR, feature graphic, and app icon requirements, including PNG/JPEG format and no-alpha rules).
 - **Apple App Store:** [App Store Connect screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/) (covers required and optional display sizes, orientation rules, max counts, and accepted formats across iPhone, iPad, Mac, Apple TV, Apple Watch, and Apple Vision Pro).
-- **App Store metadata context:** [Manage app information](https://developer.apple.com/help/app-store-connect/manage-app-information/).
+- **App Store metadata context:** [Manage app information](https://developer.apple.com/help/app-store-connect/create-an-app-record/view-and-edit-app-information).
 
 ## 1. Inventory and analyze existing assets
 
@@ -67,6 +71,8 @@ Propose concise, factual evidence notes and **ask permission** before writing to
 - **Google Play (`android-store-listing`):** note device sets, locales, count, spec verification date, and location/build commit (never secrets or binaries inside the checklist repo).
 - **Apple App Store (`apple-metadata`):** note display sizes, locales, count, spec verification date, and build commit.
 - Cross-check device renders in `android-prelaunch-report` (Android) or `apple-testflight` (Apple) when available.
+
+Run these from `<skill-dir>` (the folder that contains `SKILL.md`), or use the full path to the script. Repeat `--db PATH` before `check` if your database is not in the current directory.
 
 ```console
 python3 scripts/query_checklist.py check set RELEASE_ID android-store-listing passed --evidence "Phone + tablet screenshots verified against Play preview specs and build commit ABC123"

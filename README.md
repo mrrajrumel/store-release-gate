@@ -65,13 +65,18 @@ Built as a portable, open-standard [Agent Skill](https://agentskills.io/specific
 - **Permission at every step:** Asks for your explicit approval before running commands, editing files, capturing/modifying screenshots, or writing to SQLite.
 - **Iterative re-analysis:** Re-verifies affected checks, metadata, and screenshots after every change against current official store documentation.
 - **App screenshots handled end to end:** Inventories, plans, audits, and verifies store screenshots via [`commands/screenshots.md`](commands/screenshots.md).
-- **Existing databases stay untouched:** `list` and `release status` are strictly read-only — older databases work accurately with **zero modifications** and no need to re-run `init`.
+- **Existing databases stay untouched:** `list`, `release list`, `check list`, and `release status` are strictly read-only — older databases work accurately with **zero modifications** and no need to re-run `init`.
+- **Private by default:** Nothing leaves your machine unless you configure [optional usage logging](docs/USAGE_LOGGING.md).
+
+**New here?** Follow the [step-by-step tutorial](docs/TUTORIAL.md): setup, `.env`, testing, plugin usage, Worker deployment, and token rotation.
 
 ---
 
 <!-- ===================================================================== -->
 <!-- 3. 3-STEP QUICK START (LOCAL CLI)                                     -->
 <!-- ===================================================================== -->
+<a id="quick-start"></a>
+
 ### <img src="https://img.shields.io/badge/-Quick%20Start-172c3c?style=flat&logo=python&logoColor=56e0c1" alt="Quick Start" /> 3-Step Quick Start (Local SQLite CLI)
 
 Requires **Python 3.10+** (standard library only — zero external dependencies). Use `python` instead of `python3` if Python 3 is mapped to `python` on your system.
@@ -82,7 +87,7 @@ Requires **Python 3.10+** (standard library only — zero external dependencies)
 python3 scripts/query_checklist.py init
 ```
 
-<sub>Store the database outside the repository with `--db PATH` before any subcommand or via the `STORE_RELEASE_GATE_DB` environment variable.</sub>
+<sub>Store the database outside the repository with `--db PATH` before any subcommand or via the `STORE_RELEASE_GATE_DB` environment variable (or <a href=".env.example"><code>.env</code></a>). Missing parent folders are created by `init`.</sub>
 
 <br />
 
@@ -100,6 +105,10 @@ python3 scripts/query_checklist.py list android --category Build
 
 # Record evidence (replace 1 and check key with values printed by the CLI)
 python3 scripts/query_checklist.py check set 1 android-signing passed --evidence "CI build 842; upload key verified"
+
+# Find release IDs and review recorded evidence (read-only)
+python3 scripts/query_checklist.py release list
+python3 scripts/query_checklist.py check list 1
 ```
 
 - <img src="https://img.shields.io/badge/passed-resolved-168b6c?style=flat-square" alt="passed" /> Verified with observable evidence (`--evidence` required)
@@ -115,7 +124,7 @@ python3 scripts/query_checklist.py check set 1 android-signing passed --evidence
 python3 scripts/query_checklist.py release status 1
 ```
 
-Prints **`READY`** when zero blocking checks remain unresolved, or **`BLOCKED`** with the exact unresolved blocker keys. Advisories are reported separately. Run `python3 scripts/query_checklist.py --help` for full options.
+Prints **`READY`** when zero blocking checks remain unresolved, or **`BLOCKED`** with the exact unresolved blocker keys. A check with no recorded result counts as `pending`. Advisories are reported separately. The command exits with `0` for both results and `2` on errors, so scripts should read the first word of the output. Run `python3 scripts/query_checklist.py --help` for full options.
 
 <p align="center">
   <a href="commands/android.md"><img src="https://img.shields.io/badge/Android_Runbook-Google_Play-172c3c?style=for-the-badge&logo=android&logoColor=3DDC84" alt="Android Runbook" /></a>
@@ -128,6 +137,8 @@ Prints **`READY`** when zero blocking checks remain unresolved, or **`BLOCKED`**
 <!-- ===================================================================== -->
 <!-- 4. USE ON ANY AI PLATFORM (LINK IMPORT + COLLAPSIBLE INSTALLERS)      -->
 <!-- ===================================================================== -->
+<a id="use-on-any-ai-platform"></a>
+
 ### <img src="https://img.shields.io/badge/-Install%20%26%20Import-172c3c?style=flat&logo=github&logoColor=56e0c1" alt="Install & Import" /> Use on Any AI Platform
 
 <!-- Full-width Highlight Card for GitHub Link Import -->
@@ -182,14 +193,29 @@ npx skills add mrrajrumel/store-release-gate --all --global
 npx skills add mrrajrumel/store-release-gate --skill store-release-gate --agent AGENT_ID
 ```
 
-**Manual install (no Node.js required):** Copy this repository folder — keeping `SKILL.md`, `LICENSE`, `commands/`, `schema/`, and `scripts/` intact at its root — into your agent's project or user-level skills directory. Refresh or reopen the agent if it does not detect the skill immediately.
+**Install as a Claude Code plugin** (adds the skill plus `/store-release-gate:android`, `/store-release-gate:apple`, and `/store-release-gate:screenshots`):
+
+```console
+/plugin marketplace add mrrajrumel/store-release-gate
+/plugin install store-release-gate@store-release-gate
+```
+
+On Claude Code 2.1.275 or later, one line does both: `/plugin install store-release-gate --marketplace mrrajrumel/store-release-gate`. Plugin updates replace the plugin folder, so set `STORE_RELEASE_GATE_DB` to a path outside it.
+
+**Manual install (no Node.js required):** Copy this repository folder — keeping `SKILL.md`, `LICENSE`, `attribution.json`, `commands/`, `docs/`, `schema/`, and `scripts/` intact at its root — into your agent's project or user-level skills directory. Refresh or reopen the agent if it does not detect the skill immediately.
 
 </details>
 
 <details>
 <summary><strong>Upload as a Skill ZIP (Claude, ChatGPT, or Chats Without URL Access)</strong></summary>
 
-Create a ZIP with `SKILL.md` at the top level alongside `LICENSE`, `commands/`, `schema/`, `scripts/`, and `assets/` (do **not** wrap them inside an extra `store-release-gate-main/` folder):
+Create a ZIP with `SKILL.md` at the top level alongside `LICENSE`, `attribution.json`, `commands/`, `docs/`, `schema/`, `scripts/`, and `assets/` (do **not** wrap them inside an extra `store-release-gate-main/` folder). In a git clone, this command does that and includes only committed files, so your `.env` and database stay out:
+
+```console
+git archive --format=zip --output=../store-release-gate.zip HEAD
+```
+
+Then upload it:
 
 - **Claude apps:** Where custom skills are available, enable code execution if required, then open **Customize → Skills → Create skill → Upload a skill**.
 - **ChatGPT:** Where Skills uploads are available for your account, open **Skills → Create → Upload from your computer**.
@@ -215,13 +241,15 @@ flowchart LR
     E -- "No" --> G["READY"]
 ```
 
-`list` and `release status` are strictly read-only and compute the gate directly from your base tables — **existing databases work accurately with no changes and no need to re-run `init`**. Re-running `init` preserves existing releases and evidence while refreshing the stored `release_gate_summary` view for direct SQL queries.
+`list`, `release list`, `check list`, and `release status` are strictly read-only and use your base tables directly — **existing databases work accurately with no changes and no need to re-run `init`**. Re-running `init` preserves existing releases and evidence while refreshing the 30 built-in checks (wording, severity, and official links) and the stored `release_gate_summary` view for direct SQL queries. Run it once on an older database to pick up corrected links.
 
 ---
 
 <!-- ===================================================================== -->
 <!-- 6. ALL 30 RELEASE CHECKS (MOBILE-FRIENDLY CARDS, NO CRAMPED TABLES)   -->
 <!-- ===================================================================== -->
+<a id="all-30-release-checks"></a>
+
 ### <img src="https://img.shields.io/badge/-30%20Checks-172c3c?style=flat&logo=checkmarx&logoColor=56e0c1" alt="30 Release Checks" /> All 30 Release Checks
 
 <p align="center">
@@ -343,7 +371,7 @@ flowchart LR
 
 <details>
 <summary><strong>Can I use this on an existing SQLite database without changing it?</strong></summary>
-<p>Yes. <code>list</code> and <code>release status</code> open SQLite in read-only mode (<code>?mode=ro</code>) and compute gate counts directly from the base tables — no re-<code>init</code> or file modifications required.</p>
+<p>Yes. <code>list</code>, <code>release list</code>, <code>check list</code>, and <code>release status</code> open SQLite in read-only mode (<code>?mode=ro</code>) and compute gate counts directly from the base tables — no re-<code>init</code> or file modifications required.</p>
 </details>
 
 <details>
@@ -359,6 +387,21 @@ flowchart LR
 <details>
 <summary><strong>Can a blocking check be marked <code>not_applicable</code>?</strong></summary>
 <p>Yes, when the requirement genuinely does not apply (for example, account deletion for an app without user accounts). You must provide a clear reason in <code>--evidence</code>.</p>
+</details>
+
+<details>
+<summary><strong>Does it collect usage data?</strong></summary>
+<p>Not by default. If you set a log URL or log file, each CLI command records its name, success, platform, skill version, and distributor — never app IDs, versions, evidence, or paths. Set <code>STORE_RELEASE_GATE_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> to turn it off. See <a href="docs/USAGE_LOGGING.md">Usage logging</a>.</p>
+</details>
+
+<details>
+<summary><strong>Do I need a Cloudflare API token?</strong></summary>
+<p>No. Only someone deploying the optional <a href="worker/">usage Worker</a> needs one, in a git-ignored <code>.env</code>. The CLI never reads it. To rotate it, see the <a href="docs/TUTORIAL.md#8-rotate-the-cloudflare-api-token">tutorial</a>.</p>
+</details>
+
+<details>
+<summary><strong>How do I credit the author in a fork?</strong></summary>
+<p>Keep <a href="LICENSE">LICENSE</a> and add yourself to <a href="attribution.json"><code>attribution.json</code></a>. <a href="ATTRIBUTION.md">ATTRIBUTION.md</a> has the steps and a template.</p>
 </details>
 
 <details>
@@ -404,7 +447,7 @@ flowchart LR
   </tr>
   <tr>
     <td align="center" bgcolor="#07111d">
-      <sub>© 2026 Rumel Ahmed (<a href="https://github.com/mrrajrumel">@mrrajrumel</a>) • Released under the <a href="LICENSE">MIT License</a> • Attribution retained in <a href="SKILL.md">SKILL.md</a> &amp; <a href="scripts/query_checklist.py">query_checklist.py</a></sub>
+      <sub>© 2026 Rumel Ahmed (<a href="https://github.com/mrrajrumel">@mrrajrumel</a>) • Released under the <a href="LICENSE">MIT License</a> • <a href="ATTRIBUTION.md">Attribution guide</a></sub>
     </td>
   </tr>
 </table>

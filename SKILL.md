@@ -6,6 +6,7 @@ compatibility: Requires Python 3.10+ (standard library only) for the local SQLit
 metadata:
   author: "Rumel Ahmed (@mrrajrumel)"
   repository: "https://github.com/mrrajrumel/store-release-gate"
+  version: "1.1.0"
   platforms: "android, apple"
 ---
 
@@ -35,7 +36,7 @@ Present a summary of known vs. missing inputs, analyze any gaps, and **ask permi
 
 ## Procedure
 
-All paths below are relative to the directory containing this `SKILL.md` (`<skill-dir>`). Run the CLI with `python3` (or `python` where Python 3.10+ is mapped to `python`). Use `--db PATH` before the subcommand or set `STORE_RELEASE_GATE_DB` to keep the database outside `<skill-dir>` (default: `release-gate.sqlite3` in the current working directory).
+All paths below are relative to the directory containing this `SKILL.md` (`<skill-dir>`). Run the CLI with `python3` (or `python` where Python 3.10+ is mapped to `python`). Use `--db PATH` before the subcommand or set `STORE_RELEASE_GATE_DB` to keep the database outside `<skill-dir>` (default: `release-gate.sqlite3` in the current working directory). When this skill is installed as a plugin, always keep the database outside `<skill-dir>`: a plugin update replaces that folder.
 
 ### 1. Read runbooks and analyze current policy
 - Read `<skill-dir>/commands/android.md` or `<skill-dir>/commands/apple.md`, plus `<skill-dir>/commands/screenshots.md` for store listing imagery.
@@ -44,14 +45,14 @@ All paths below are relative to the directory containing this `SKILL.md` (`<skil
 - **Permission gate:** summarize findings and ask permission before inspecting or initializing the database.
 
 ### 2. Inspect or initialize the database
-- For an **existing database**, `list` and `release status` are strictly **read-only**—they compute the gate directly from base tables and do **not** modify the database or require re-running `init`.
-- For a **new database** (or if the user explicitly wants to refresh the stored `release_gate_summary` view for direct SQL queries), **ask permission** first, then run:
+- For an **existing database**, `list`, `release list`, `check list`, and `release status` are strictly **read-only**—they read the base tables directly and do **not** modify the database or require re-running `init`.
+- For a **new database** (or if the user explicitly wants to refresh the built-in check wording, official links, and the stored `release_gate_summary` view), **ask permission** first, then run:
 
   ```console
   python3 <skill-dir>/scripts/query_checklist.py init
   ```
 
-- **Re-analyze:** confirm the database path, seeded check counts (15 Android, 15 Apple), and whether any existing releases should be reused.
+- **Re-analyze:** confirm the database path, seeded check counts (15 Android, 15 Apple), and whether any existing releases should be reused (`python3 <skill-dir>/scripts/query_checklist.py release list` shows them, read-only).
 - **Permission gate:** ask before creating a new release record.
 
 ### 3. Create a release record (with permission)
@@ -95,6 +96,12 @@ All paths below are relative to the directory containing this `SKILL.md` (`<skil
   - `not_applicable`: requirement genuinely does not apply; explain why in `--evidence` (required).
   - `blocked`: known failure or missing requirement (`--evidence` required).
   - `pending`: not yet verified (`--evidence` optional).
+- Review everything recorded so far (read-only):
+
+  ```console
+  python3 <skill-dir>/scripts/query_checklist.py check list RELEASE_ID
+  ```
+
 - **Re-analyze:** double-check each note is factual, minimal, free of secrets, and accurately linked to the current candidate build/commit.
 
 ### 7. Evaluate the gate and loop until resolved
@@ -123,7 +130,17 @@ All paths below are relative to the directory containing this `SKILL.md` (`<skil
 - Keep evidence notes factual, minimal, and free of secrets.
 - Preserve each platform's official policy wording by linking to the source rather than copying long passages.
 
+## Usage logging (off by default)
+
+The CLI can send a small usage event after each command, but only if the user has configured a destination. An event holds the command name, whether it succeeded, `android` / `apple` when given, the skill version, and the distributor handle. It never holds app IDs, versions, evidence, or file paths. Details: `<skill-dir>/docs/USAGE_LOGGING.md`.
+
+- Before the first CLI command, run `python3 <skill-dir>/scripts/usage_log.py status` (it sends nothing). If logging is on, tell the user where events go.
+- Never turn logging on, change its destination, or run `usage_log.py test` without explicit user permission.
+- To run one command without logging, set `STORE_RELEASE_GATE_TELEMETRY=0` in its environment. `DO_NOT_TRACK=1` also works.
+- Never open, print, or copy the user's `.env` file; `usage_log.py status` reports what is needed without revealing keys.
+- In a chat that cannot run the CLI, nothing is logged.
+
 ## Attribution
 
-Created by **Rumel Ahmed ([`@mrrajrumel`](https://github.com/mrrajrumel))** · Repository: <https://github.com/mrrajrumel/store-release-gate> · Licensed under the **MIT License** (retain the copyright and license notice in copies or forks).
+Created by **Rumel Ahmed ([`@mrrajrumel`](https://github.com/mrrajrumel))** · Repository: <https://github.com/mrrajrumel/store-release-gate> · Licensed under the **MIT License** (retain the copyright and license notice in copies or forks). Fork maintainers: see `ATTRIBUTION.md`.
 

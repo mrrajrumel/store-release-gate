@@ -1,3 +1,7 @@
+---
+description: Apple App Store release runbook - verify archive, policy, privacy, listing, and release settings with evidence.
+---
+
 # Apple App Store release runbook
 
 Use this runbook for a submission through App Store Connect. App Review rules, SDK submission dates, export-compliance questions, and account requirements can change; confirm current requirements in App Store Connect and Apple's official documentation on the day of submission.
@@ -11,7 +15,7 @@ Use this runbook for a submission through App Store Connect. App Review rules, S
 - Install and test the exact candidate on supported device and OS combinations. Exercise sign-in, purchases, restore, notifications, and privacy-sensitive flows.
 - Check Apple's current minimum SDK and Xcode submission requirements.
 
-References: [upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/), [upcoming requirements](https://developer.apple.com/news/upcoming-requirements/), [certificates and signing](https://developer.apple.com/help/account/manage-certificates/create-a-development-certificate/).
+References: [upload builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/), [upcoming requirements](https://developer.apple.com/news/upcoming-requirements/), [certificates and signing](https://developer.apple.com/help/account/certificates/certificates-overview).
 
 ## 2. Review privacy, policy, and review access
 
@@ -33,18 +37,21 @@ References: [App Privacy details](https://developer.apple.com/app-store/app-priv
 - Confirm territory availability, price, release method, and phased-release selection.
 - Review TestFlight feedback and crash reports for the release candidate.
 
-References: [app information](https://developer.apple.com/help/app-store-connect/manage-app-information/), [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/), [age rating](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/), [in-app purchases](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/overview-of-in-app-purchases/), [phased release](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/release-a-version-update-in-phases/).
+References: [app information](https://developer.apple.com/help/app-store-connect/create-an-app-record/view-and-edit-app-information), [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/), [age rating](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/), [in-app purchases](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases), [phased release](https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases).
 
 ## Gate commands
 
-Ask user permission before running `init`, `release create`, or `check set` on the database. `list` and `release status` are read-only and work on existing databases without changes. Re-run `release status` after every change.
+Ask user permission before running `init`, `release create`, or `check set` on the database. `list`, `release list`, `check list`, and `release status` are read-only and work on existing databases without changes. Re-run `release status` after every change.
+
+These commands assume the current directory is `<skill-dir>`, the folder that contains `SKILL.md`. From anywhere else, use the full path (`python3 <skill-dir>/scripts/query_checklist.py ...`). The database is created in the current directory unless you pass `--db PATH` before the subcommand or set `STORE_RELEASE_GATE_DB`.
 
 ```console
 python3 scripts/query_checklist.py init
 python3 scripts/query_checklist.py release create apple com.example.shop 2.4.0 app-store
 python3 scripts/query_checklist.py list apple
 python3 scripts/query_checklist.py check set RELEASE_ID apple-signing passed --evidence "Organizer validation passed; distribution team and profile verified"
+python3 scripts/query_checklist.py check list RELEASE_ID
 python3 scripts/query_checklist.py release status RELEASE_ID
 ```
 
-Replace the example bundle ID and version with the actual release values. Replace `RELEASE_ID` and checklist key with values returned by the CLI.
+Replace the example bundle ID and version with the actual release values. Replace `RELEASE_ID` and checklist key with values returned by the CLI; `release list` shows the IDs of existing releases, and `check list RELEASE_ID` shows every recorded status and evidence note.

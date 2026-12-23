@@ -34,6 +34,7 @@ CREATE TABLE IF NOT EXISTS check_results (
 CREATE INDEX IF NOT EXISTS idx_checklist_items_platform
     ON checklist_items(platform, category, severity);
 
+-- A check without a recorded result counts as pending, never as resolved.
 DROP VIEW IF EXISTS release_gate_summary;
 CREATE VIEW release_gate_summary AS
 SELECT
@@ -43,18 +44,21 @@ SELECT
     r.version,
     r.channel,
     r.created_at,
-    COUNT(cr.checklist_item_id) AS total_checks,
-    SUM(CASE WHEN ci.severity = 'blocker' AND cr.status NOT IN ('passed', 'not_applicable')
-        THEN 1 ELSE 0 END)
-        AS blockers_remaining,
-    SUM(CASE WHEN ci.severity = 'advisory' AND cr.status NOT IN ('passed', 'not_applicable')
+    COUNT(ci.id) AS total_checks,
+    SUM(CASE WHEN ci.severity = 'blocker'
+        AND COALESCE(cr.status, 'pending') NOT IN ('passed', 'not_applicable')
+        THEN 1 ELSE 0 END) AS blockers_remaining,
+    SUM(CASE WHEN ci.severity = 'advisory'
+        AND COALESCE(cr.status, 'pending') NOT IN ('passed', 'not_applicable')
         THEN 1 ELSE 0 END) AS advisories_open
 FROM releases AS r
-JOIN check_results AS cr ON cr.release_id = r.id
-JOIN checklist_items AS ci ON ci.id = cr.checklist_item_id
+JOIN checklist_items AS ci ON ci.platform = r.platform
+LEFT JOIN check_results AS cr
+    ON cr.release_id = r.id AND cr.checklist_item_id = ci.id
 GROUP BY r.id;
 
-INSERT OR IGNORE INTO checklist_items
+-- Re-running init refreshes the wording and links of these checks by key.
+INSERT INTO checklist_items
     (platform, check_key, category, title, requirement, severity, source_url)
 VALUES
     ('android', 'android-signing', 'Build', 'Verify Play app signing',
@@ -86,7 +90,7 @@ VALUES
      'blocker', 'https://support.google.com/googleplay/android-developer/answer/9866151'),
     ('android', 'android-store-presence', 'Listing', 'Check availability and audience settings',
      'Verify countries, device availability, target audience, and app access settings are intentional for this release.',
-     'blocker', 'https://support.google.com/googleplay/android-developer/answer/9859654'),
+     'blocker', 'https://support.google.com/googleplay/android-developer/answer/7550024'),
     ('android', 'android-billing', 'Policy', 'Validate payments and subscriptions',
      'Confirm digital goods use the applicable Play billing requirements and that prices, renewal terms, cancellation, and restore paths are accurate.',
      'blocker', 'https://support.google.com/googleplay/android-developer/answer/10281818'),
@@ -105,7 +109,7 @@ VALUES
 
     ('apple', 'apple-signing', 'Build', 'Verify distribution signing',
      'Confirm the archive uses the intended bundle identifier, distribution certificate, provisioning profile, and team.',
-     'blocker', 'https://developer.apple.com/help/account/manage-certificates/create-a-development-certificate/'),
+     'blocker', 'https://developer.apple.com/help/account/certificates/certificates-overview'),
     ('apple', 'apple-archive', 'Build', 'Validate archive and build metadata',
      'Validate the exact archive in Xcode Organizer; confirm bundle ID, version, build number, supported devices, and architectures.',
      'blocker', 'https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/'),
@@ -132,7 +136,7 @@ VALUES
      'blocker', 'https://developer.apple.com/help/app-store-connect/reference/app-review-information/'),
     ('apple', 'apple-metadata', 'Listing', 'Review listing metadata and screenshots',
      'Verify app name, subtitle, description, keywords, categories, localized screenshots, and promotional text accurately represent the build.',
-     'blocker', 'https://developer.apple.com/help/app-store-connect/manage-app-information/'),
+     'blocker', 'https://developer.apple.com/help/app-store-connect/create-an-app-record/view-and-edit-app-information'),
     ('apple', 'apple-age-rating', 'Policy', 'Complete age rating questionnaire',
      'Answer the current age-rating questionnaire accurately for the content and functionality in this version.',
      'blocker', 'https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/'),
@@ -141,10 +145,16 @@ VALUES
      'blocker', 'https://developer.apple.com/help/app-store-connect/manage-app-information/overview-of-export-compliance/'),
     ('apple', 'apple-in-app-purchase', 'Business', 'Validate in-app purchases',
      'Check product metadata, review status, pricing, purchase and restore flows, and required review screenshots for in-app purchases.',
-     'blocker', 'https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/overview-of-in-app-purchases/'),
+     'blocker', 'https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases'),
     ('apple', 'apple-testflight', 'Testing', 'Review TestFlight feedback',
      'Test the release candidate on supported devices and review TestFlight crash reports and tester feedback before submission.',
      'advisory', 'https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/'),
     ('apple', 'apple-release-options', 'Release', 'Verify release and phased-release settings',
      'Choose manual or automatic release intentionally and confirm phased release settings and territory availability.',
-     'advisory', 'https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/release-a-version-update-in-phases/');
+     'advisory', 'https://developer.apple.com/help/app-store-connect/update-your-app/release-a-version-update-in-phases')
+ON CONFLICT (platform, check_key) DO UPDATE SET
+    category = excluded.category,
+    title = excluded.title,
+    requirement = excluded.requirement,
+    severity = excluded.severity,
+    source_url = excluded.source_url;
