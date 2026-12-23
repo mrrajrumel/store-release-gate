@@ -2,6 +2,8 @@
 
 Use this runbook for an Android submission to Google Play. Store policies, target API deadlines, testing eligibility, and console requirements can change; confirm the current requirements in Play Console and the linked official documentation on the day of submission.
 
+> **Permission & re-analysis rule:** Ask explicit user permission before running commands, editing app/listing files, capturing or modifying screenshots, or writing to SQLite. Re-analyze affected checks after every change.
+
 ## 1. Identify the candidate
 
 - Record the application ID, `versionName`, `versionCode`, release track, CI run, and the SHA-256 digest of the candidate AAB.
@@ -29,21 +31,23 @@ References: [permissions](https://support.google.com/googleplay/android-develope
 
 ## 4. Review the store listing and release
 
-- Preview the listing on phone and tablet. Check localized descriptions, icon, screenshots, feature graphic, contact details, and claims against the actual app.
+- Preview the listing on phone and tablet. Check localized descriptions, icon, screenshots, feature graphic, contact details, and claims against the actual app using the [app screenshots runbook](screenshots.md) (ask permission before capturing/editing any assets, and re-analyze every image after changes).
 - Confirm country and device availability, tester eligibility, staged rollout percentage, release notes, and managed publishing settings.
 - Verify all required testing tracks and account-specific production-access requirements are complete.
-- Check the final release status in the database. Submit only when the gate reports `READY`—every blocking check must be `passed` or marked `not_applicable` with a concise, evidence-backed reason when it genuinely does not apply.
+- Check the final release status in the database (`list` and `release status` are read-only and work on existing databases without changes). Submit only when the gate reports `READY`—every blocking check must be `passed` or marked `not_applicable` with a concise, evidence-backed reason when it genuinely does not apply.
 
 References: [store listing](https://support.google.com/googleplay/android-developer/answer/9866151), [testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465), [release management](https://support.google.com/googleplay/android-developer/answer/9859348).
 
 ## Gate commands
 
+Ask user permission before running `init`, `release create`, or `check set` on the database. Re-run `release status` after every change.
+
 ```console
-python scripts/query_checklist.py init
-python scripts/query_checklist.py release create android com.example.shop 2.4.0 production
-python scripts/query_checklist.py list android
-python scripts/query_checklist.py check set RELEASE_ID android-signing passed --evidence "Upload key verified; CI run 842; artifact SHA-256 recorded"
-python scripts/query_checklist.py release status RELEASE_ID
+python3 scripts/query_checklist.py init
+python3 scripts/query_checklist.py release create android com.example.shop 2.4.0 production
+python3 scripts/query_checklist.py list android
+python3 scripts/query_checklist.py check set RELEASE_ID android-signing passed --evidence "Upload key verified; CI run 842; artifact SHA-256 recorded"
+python3 scripts/query_checklist.py release status RELEASE_ID
 ```
 
 Replace the example app ID and version with the real release values. Replace `RELEASE_ID` and checklist key with values returned by the CLI.

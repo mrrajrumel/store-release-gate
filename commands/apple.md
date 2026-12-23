@@ -2,6 +2,8 @@
 
 Use this runbook for a submission through App Store Connect. App Review rules, SDK submission dates, export-compliance questions, and account requirements can change; confirm current requirements in App Store Connect and Apple's official documentation on the day of submission.
 
+> **Permission & re-analysis rule:** Ask explicit user permission before running commands, editing app/listing files, capturing or modifying screenshots, or writing to SQLite. Re-analyze affected checks after every change.
+
 ## 1. Identify and validate the archive
 
 - Record the bundle ID, marketing version, build number, Xcode/SDK version, CI run, and archive digest.
@@ -25,22 +27,24 @@ References: [App Privacy details](https://developer.apple.com/app-store/app-priv
 
 ## 3. Review listing and commercial flows
 
-- Verify name, subtitle, description, keywords, category, age rating, support URL, privacy URL, and localized screenshots.
+- Verify name, subtitle, description, keywords, category, age rating, support URL, privacy URL, and localized screenshots using the [app screenshots runbook](screenshots.md) (ask permission before capturing/editing any assets, and re-analyze every image after changes).
 - Ensure listing imagery and claims describe the submitted build and do not show unsupported features.
 - Test in-app purchases, subscription disclosures, purchase, restore, and any required review screenshots.
 - Confirm territory availability, price, release method, and phased-release selection.
 - Review TestFlight feedback and crash reports for the release candidate.
 
-References: [app information](https://developer.apple.com/help/app-store-connect/manage-app-information/), [age rating](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/), [in-app purchases](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/overview-of-in-app-purchases/), [phased release](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/release-a-version-update-in-phases/).
+References: [app information](https://developer.apple.com/help/app-store-connect/manage-app-information/), [screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/), [age rating](https://developer.apple.com/help/app-store-connect/manage-app-information/set-an-app-age-rating/), [in-app purchases](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/overview-of-in-app-purchases/), [phased release](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/release-a-version-update-in-phases/).
 
 ## Gate commands
 
+Ask user permission before running `init`, `release create`, or `check set` on the database. `list` and `release status` are read-only and work on existing databases without changes. Re-run `release status` after every change.
+
 ```console
-python scripts/query_checklist.py init
-python scripts/query_checklist.py release create apple com.example.shop 2.4.0 app-store
-python scripts/query_checklist.py list apple
-python scripts/query_checklist.py check set RELEASE_ID apple-signing passed --evidence "Organizer validation passed; distribution team and profile verified"
-python scripts/query_checklist.py release status RELEASE_ID
+python3 scripts/query_checklist.py init
+python3 scripts/query_checklist.py release create apple com.example.shop 2.4.0 app-store
+python3 scripts/query_checklist.py list apple
+python3 scripts/query_checklist.py check set RELEASE_ID apple-signing passed --evidence "Organizer validation passed; distribution team and profile verified"
+python3 scripts/query_checklist.py release status RELEASE_ID
 ```
 
 Replace the example bundle ID and version with the actual release values. Replace `RELEASE_ID` and checklist key with values returned by the CLI.

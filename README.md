@@ -32,9 +32,9 @@
 
 ## At a Glance
 
-| Android — Google Play | Apple — App Store | Local-First CLI |
+| Android — Google Play | Apple — App Store | Skill Protocol & CLI |
 | :--- | :--- | :--- |
-| **15 checks** (`13` blockers · `2` advisories)<br>Signing, AAB, target API, permissions, Data safety, privacy, content rating, billing, testing track, and rollout. | **15 checks** (`13` blockers · `2` advisories)<br>Signing, archive & SDK, App Review Guidelines, App Privacy, purpose strings, age rating, export compliance, IAP, and TestFlight. | **Python 3.10+ · SQLite · Zero deps**<br>Versioned release records, required `--evidence` notes, clear `READY` / `BLOCKED` gate, and official policy links. |
+| **15 checks** (`13` blockers · `2` advisories)<br>Signing, AAB, target API, permissions, Data safety, privacy, screenshots, billing, testing track, and rollout. | **15 checks** (`13` blockers · `2` advisories)<br>Signing, archive & SDK, App Review Guidelines, App Privacy, screenshots, age rating, export compliance, IAP, and TestFlight. | **Permission-gated · Iterative · Local-first**<br>Asks approval at every step, re-analyzes after each change, handles app screenshots, and logs evidence in Python 3.10+ / SQLite (stdlib only). |
 
 ---
 
@@ -81,7 +81,7 @@ python3 scripts/query_checklist.py release status 1
 
 The CLI prints **`READY`** when zero blocking checks remain unresolved, or **`BLOCKED`** along with the exact unresolved blocker keys. Advisory checks are tracked separately. Run `python3 scripts/query_checklist.py --help` for full usage.
 
-For step-by-step platform guidance, open the [Android release runbook](commands/android.md) or the [Apple App Store release runbook](commands/apple.md).
+Runbooks: [Android (Google Play)](commands/android.md) · [Apple (App Store)](commands/apple.md) · [App Screenshots & Listing Assets](commands/screenshots.md).
 
 ---
 
@@ -105,8 +105,12 @@ Prepare a release-readiness review for my app:
 - App ID / Bundle ID: com.example.app
 - Version & channel: 1.0.0 (production / app-store)
 - Key details: [accounts? payments? sensitive permissions?]
+- Screenshots path (if any): [path or "audit & plan new shots"]
 
-Guide me through every relevant check with evidence requirements and official store links.
+Rules:
+- Ask my permission before every step, edit, capture, or database write.
+- Re-analyze after every change and check against current official store docs.
+- Include full app screenshot review/preparation guidance.
 ```
 
 > [!TIP]
@@ -153,12 +157,13 @@ Create a ZIP with `SKILL.md` at the top level alongside `commands/`, `schema/`, 
 
 ```mermaid
 flowchart LR
-    A["init"] --> B["release create"]
-    B --> C["check set (with evidence)"]
-    C --> D{"Blockers unresolved?"}
-    D -- "No" --> E["READY"]
-    D -- "Yes" --> F["BLOCKED"]
+    A["init (if new DB)"] --> B["release create"]
+    B --> C["Analyze checks & screenshots"]
+    C --> D["Ask permission → check set"]
+    D --> E{"Blockers unresolved?"}
+    E -- "Yes" --> F["BLOCKED"]
     F --> C
+    E -- "No" --> G["READY"]
 ```
 
 `list` and `release status` are strictly read-only and compute the gate directly from your tables—existing databases work accurately with **no changes** and no need to re-run `init`. Re-running `init` preserves your releases and recorded evidence while refreshing the stored `release_gate_summary` view for direct SQL queries.
@@ -193,19 +198,20 @@ flowchart LR
 
 ## About
 
-**Store Release Gate** is an open-source release-readiness toolkit built for Android and iOS developers, indie app makers, QA engineers, and mobile release managers who want a repeatable, evidence-based pre-submission review before hitting submit.
+**Store Release Gate** is an open-source release-readiness toolkit built for Android and iOS developers, indie app makers, QA engineers, and mobile release managers who want a careful, permission-gated pre-submission review before hitting submit.
 
-- **What it helps with:** Google Play production/testing-track releases, iOS/iPadOS App Store Connect submissions, privacy & policy reconciliation, reviewer access prep, and auditable per-version check records.
-- **What it intentionally avoids:** Storing secrets or binaries, auto-submitting builds, modifying store consoles, or pretending a checklist guarantees store approval.
+- **What it helps with:** Google Play production/testing-track releases, iOS/iPadOS App Store Connect submissions, privacy & policy reconciliation, reviewer access prep, **app screenshot audit & preparation**, repeated re-analysis after every change, and auditable per-version check records.
+- **What it intentionally avoids:** Proceeding without user permission, overwriting original screenshots or binaries, storing secrets, auto-submitting builds, modifying store consoles, or pretending a checklist guarantees store approval.
 
 ### Repository layout
 
 ```text
 store-release-gate/
-├── SKILL.md                      # Agent Skill entry point and guardrails
+├── SKILL.md                      # Agent Skill entry point, permission gates & loop
 ├── commands/
 │   ├── android.md                # Google Play release runbook
-│   └── apple.md                  # Apple App Store release runbook
+│   ├── apple.md                  # Apple App Store release runbook
+│   └── screenshots.md            # App screenshots audit, prep & re-analysis runbook
 ├── schema/
 │   └── release_checklist.sql     # SQLite schema, view, and 30 seeded checks
 ├── scripts/
@@ -226,6 +232,9 @@ No. It tracks local release checks and reports whether blocking items have evide
 **Does a `READY` result guarantee store approval?**
 No. `READY` means only that the blocking checks in your local checklist are resolved. Store review decisions and account-specific requirements still apply.
 
+**Does it handle app screenshots too?**
+Yes. Follow [`commands/screenshots.md`](commands/screenshots.md) to inventory existing assets, plan shots/captions, capture or edit with permission, re-analyze every image technically and visually, and record evidence under `android-store-listing` or `apple-metadata`.
+
 **Can I import this into any AI chat using just the GitHub link?**
 Yes—any AI chat that can fetch public URLs or import from GitHub can read `https://github.com/mrrajrumel/store-release-gate` (or the raw `SKILL.md` URL) to guide your review. If your chat cannot access links or upload skills, attach or paste [`SKILL.md`](SKILL.md). To run the SQLite CLI, you need local file access and Python 3.10+.
 
@@ -244,6 +253,7 @@ No. It can hold internal release notes and is ignored by `.gitignore`. Keep it o
 | [Google Play Console Help](https://support.google.com/googleplay/android-developer/) | [App Store Connect Help](https://developer.apple.com/help/app-store-connect/) |
 | [Google Play policy center](https://play.google.com/about/developer-content-policy/) | [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) |
 | [Android target API requirements](https://support.google.com/googleplay/android-developer/answer/11926878) | [Submit an app for App Review](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/) |
+| [Add preview assets & screenshots](https://support.google.com/googleplay/android-developer/answer/9866151) | [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications/) |
 
 ---
 
