@@ -227,7 +227,7 @@ STORE_RELEASE_GATE_LOG_FILE=usage-log.jsonl
 To send events to a Worker you trust, set its URL:
 
 ```dotenv
-STORE_RELEASE_GATE_LOG_URL=https://store-release-gate-usage.YOUR-SUBDOMAIN.workers.dev/v1/events
+STORE_RELEASE_GATE_LOG_URL=https://store-release-gate.YOUR-SUBDOMAIN.workers.dev/v1/events
 ```
 
 Then send a test event:
@@ -245,6 +245,42 @@ STORE_RELEASE_GATE_TELEMETRY=0
 The exact fields, privacy notes, and failure behavior are in [Usage logging](USAGE_LOGGING.md).
 
 ## 7. Deploy the usage Worker (maintainers only)
+
+Choose one way to deploy. Both create the same Worker, named `store-release-gate`:
+
+- **From the Cloudflare dashboard:** no local tools, and no API token to create. Cloudflare redeploys when `main` changes.
+- **From your computer:** you control each deployment, using an API token kept in `.env`.
+
+### Deploy from the Cloudflare dashboard
+
+You need a Cloudflare account and access to the GitHub repository, or to your own fork.
+
+1. Open [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages) and select **Create application → GitHub**.
+2. Allow access to the repository, then select it.
+3. Use these settings:
+
+   | Setting | Value |
+   | --- | --- |
+   | Worker name | `store-release-gate` |
+   | Production branch | `main` |
+   | Root directory | empty or `/` |
+   | Build command | empty |
+   | Deploy command | the command below |
+
+   ```bash
+   npx wrangler@4 deploy --config worker/wrangler.jsonc
+   ```
+
+4. Select **Save and Deploy**. The build log should list `env.USAGE` and `env.RATE_LIMITER`, then print the Worker URL.
+5. Open the Worker URL with `/health` at the end. It should show `{"message":"ok"}`.
+6. Optional: to require an ingest key, open the Worker's **Settings → Variables and Secrets** and add a secret named `INGEST_KEY` with a long random value. Give the same value to your users as `STORE_RELEASE_GATE_LOG_KEY`.
+7. Set `STORE_RELEASE_GATE_LOG_URL` in `.env` to the Worker URL plus `/v1/events`, and run `python3 scripts/usage_log.py test`.
+
+If the build says `Could not detect a directory containing static files`, the deploy command is missing `--config worker/wrangler.jsonc`. If the Worker answers `Hello world`, the build has not deployed yet: check its log under **Settings → Builds**.
+
+The query in the last step below, and [token rotation](#8-rotate-the-cloudflare-api-token), apply only if you also create an API token. To query the results, it needs only **Account → Account Analytics → Read**.
+
+### Deploy from your computer
 
 You need a Cloudflare account and Node.js 22 or later. The API token stays on your machine.
 

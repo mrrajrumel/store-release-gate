@@ -15,6 +15,8 @@ npm run deploy
 
 `check` builds without uploading. `deploy` reads `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` from the git-ignored `../.env`.
 
+You can also deploy from the Cloudflare dashboard without creating an API token. From the repository root, the deploy command is `npx wrangler@4 deploy --config worker/wrangler.jsonc`.
+
 Full steps, including the ingest key, queries, and token rotation: [tutorial](../docs/TUTORIAL.md#7-deploy-the-usage-worker-maintainers-only). Event format and privacy: [usage logging](../docs/USAGE_LOGGING.md).
 
 Created by Rumel Ahmed ([@mrrajrumel](https://github.com/mrrajrumel)) under the [MIT License](../LICENSE).

@@ -1,6 +1,6 @@
 {
   // No account ID or token belongs here: Wrangler reads both from ../.env.
-  "name": "store-release-gate-usage",
+  "name": "store-release-gate",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
